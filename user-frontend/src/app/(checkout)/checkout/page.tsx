@@ -1,0 +1,84 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth";
+import { Page } from "@/components/layout/Page";
+
+export default function CheckoutPage() {
+  const { token, ready, user } = useAuth();
+  const router = useRouter();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({
+    shippingName: "",
+    shippingAddress: "",
+    shippingCity: "",
+    shippingPostalCode: "",
+    shippingCountry: "US",
+  });
+
+  useEffect(() => {
+    if (!ready) return;
+    if (!token) {
+      router.push("/login");
+      return;
+    }
+    if (user?.fullName) {
+      setForm((prev) => ({ ...prev, shippingName: user.fullName }));
+    }
+  }, [ready, token, user, router]);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!token) return;
+    setLoading(true);
+    setError("");
+    try {
+      await api.checkout(token, form);
+      router.push("/orders");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Checkout failed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Page>
+      <div className="mx-auto max-w-xl">
+        <h1 className="font-display text-4xl font-extrabold uppercase">Checkout</h1>
+        <p className="mt-2 text-neutral-600">Demo checkout — order is marked paid without a payment gateway.</p>
+        <form onSubmit={onSubmit} className="mt-8 space-y-4 border border-neutral-200 p-8">
+          {(
+            [
+              ["shippingName", "Full name"],
+              ["shippingAddress", "Address"],
+              ["shippingCity", "City"],
+              ["shippingPostalCode", "Postal code"],
+              ["shippingCountry", "Country"],
+            ] as const
+          ).map(([key, label]) => (
+            <input
+              key={key}
+              className="w-full border border-neutral-300 px-4 py-3 outline-none focus:border-black"
+              placeholder={label}
+              value={form[key]}
+              onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))}
+              required
+            />
+          ))}
+          {error && <p className="text-sm text-red-600">{error}</p>}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-black py-3 text-sm font-bold uppercase text-white disabled:opacity-50"
+          >
+            {loading ? "Placing order..." : "Place order"}
+          </button>
+        </form>
+      </div>
+    </Page>
+  );
+}

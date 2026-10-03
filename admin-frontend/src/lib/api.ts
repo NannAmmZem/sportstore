@@ -1,0 +1,51 @@
+import type { AuthResponse, Category, Order, Product } from "./types";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
+
+async function request<T>(path: string, options: { method?: string; body?: unknown; token?: string | null } = {}) {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (options.token) headers.Authorization = `Bearer ${options.token}`;
+
+  const res = await fetch(`${API_URL}${path}`, {
+    method: options.method || "GET",
+    headers,
+    body: options.body ? JSON.stringify(options.body) : undefined,
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    let message = "Request failed";
+    try {
+      const data = await res.json();
+      message = data.message || message;
+    } catch {
+      /* ignore */
+    }
+    throw new Error(message);
+  }
+
+  if (res.status === 204) return undefined as T;
+  return res.json() as Promise<T>;
+}
+
+export const api = {
+  login: (email: string, password: string) =>
+    request<AuthResponse>("/api/auth/login", { method: "POST", body: { email, password } }),
+  products: (token: string) => request<Product[]>("/api/admin/products", { token }),
+  createProduct: (token: string, body: unknown) =>
+    request<Product>("/api/admin/products", { method: "POST", token, body }),
+  updateProduct: (token: string, id: number, body: unknown) =>
+    request<Product>(`/api/admin/products/${id}`, { method: "PUT", token, body }),
+  deleteProduct: (token: string, id: number) =>
+    request<void>(`/api/admin/products/${id}`, { method: "DELETE", token }),
+  categories: (token: string) => request<Category[]>("/api/admin/categories", { token }),
+  createCategory: (token: string, body: unknown) =>
+    request<Category>("/api/admin/categories", { method: "POST", token, body }),
+  updateCategory: (token: string, id: number, body: unknown) =>
+    request<Category>(`/api/admin/categories/${id}`, { method: "PUT", token, body }),
+  deleteCategory: (token: string, id: number) =>
+    request<void>(`/api/admin/categories/${id}`, { method: "DELETE", token }),
+  orders: (token: string) => request<Order[]>("/api/admin/orders", { token }),
+  updateOrderStatus: (token: string, id: number, status: string) =>
+    request<Order>(`/api/admin/orders/${id}`, { method: "PATCH", token, body: { status } }),
+};

@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f141b;
+  --foreground: #eef2f6;
+}
+
+body {
+  color: var(--foreground);
+  background:
+    radial-gradient(800px 400px at 0% 0%, rgba(200, 241, 53, 0.08), transparent 50%),
+    #0f141b;
+  min-height: 100vh;
+}

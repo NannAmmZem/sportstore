@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vanna-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5433/vanna
+    username: vanna
+    password: vanna
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+vanna:
+  jwt:
+    secret: vanna-dev-secret-key-change-me-in-production-32chars-min
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:3001
+
+logging:
+  level:
+    org.springframework.security: INFO
