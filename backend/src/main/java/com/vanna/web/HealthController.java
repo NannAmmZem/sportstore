@@ -9,8 +9,12 @@ import java.util.Map;
 @RestController
 public class HealthController {
 
-    @GetMapping("/api/health")
+    @GetMapping({"/", "/api/health"})
     public ResponseEntity<Map<String, String>> health() {
-        return ResponseEntity.ok(Map.of("status", "ok", "service", "vanna-backend"));
+        return ResponseEntity.ok(Map.of(
+                "status", "ok",
+                "service", "vanna-backend",
+                "docs", "Use /api/products, /api/categories, /api/auth/login"
+        ));
     }
 }
