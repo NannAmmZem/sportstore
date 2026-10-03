@@ -1,13 +1,13 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
     name: vanna-backend
   datasource:
-    url: jdbc:postgresql://localhost:5433/vanna
-    username: vanna
-    password: vanna
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/vanna}
+    username: ${SPRING_DATASOURCE_USERNAME:vanna}
+    password: ${SPRING_DATASOURCE_PASSWORD:vanna}
   jpa:
     hibernate:
       ddl-auto: update
@@ -17,10 +17,10 @@ spring:
         format_sql: true
 vanna:
   jwt:
-    secret: vanna-dev-secret-key-change-me-in-production-32chars-min
-    expiration-ms: 86400000
+    secret: ${VANNA_JWT_SECRET:vanna-dev-secret-key-change-me-in-production-32chars-min}
+    expiration-ms: ${VANNA_JWT_EXPIRATION_MS:86400000}
   cors:
-    allowed-origins: http://localhost:3000,http://localhost:3001
+    allowed-origins: ${VANNA_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
 
 logging:
   level:

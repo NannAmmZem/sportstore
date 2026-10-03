@@ -119,9 +119,20 @@ vanna/
 └── docker-compose.yml PostgreSQL
 ```
 
+## Production deploy
+
+| App | Host |
+| --- | --- |
+| Shop | [vanna-cambodia.vercel.app](https://vanna-cambodia.vercel.app/) |
+| Admin | [vanna-cambodiaadmin.vercel.app](https://vanna-cambodiaadmin.vercel.app/login) |
+| API | Railway (Docker) — see [`backend/README.md`](backend/README.md) |
+| Database | Neon PostgreSQL |
+
+On Railway, set the root directory to `backend` and use the Dockerfile. Point both Vercel projects at the Railway API URL with `NEXT_PUBLIC_API_URL`.
+
 ## Notes
 
-Checkout records a paid order for demonstration. A payment provider is not connected. Change the JWT secret and database credentials before any shared or production deployment.
+Checkout records a paid order for demonstration. A payment provider is not connected. Change the JWT secret and database credentials before any shared or production deployment. Never commit Neon or Railway secrets to Git.
 
 ## License
 
