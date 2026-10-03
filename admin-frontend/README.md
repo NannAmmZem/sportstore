@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VANNA Console
 
-## Getting Started
+Operations console for VANNA merchandising and order management. Staff sign in with an administrator account and manage the catalog that the shop reads from the commerce API.
 
-First, run the development server:
+Part of the [VANNA](../README.md) platform.
+
+## Capabilities
+
+- Administrator sign-in
+- Product list, create, and edit
+- Category management
+- Order review
+
+## Requirements
+
+- Node.js 20 or later
+- VANNA API running at `http://localhost:8080` (see the [platform README](../README.md))
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Development account
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Seeded on first API start. Local development only.
 
-## Learn More
+| Field | Value |
+| --- | --- |
+| Email | `admin@vanna.com` |
+| Password | `Admin123!` |
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server on port 3001 |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build on port 3001 |
+| `npm run lint` | Lint the project |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:8080` | Base URL of the commerce API |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS.
