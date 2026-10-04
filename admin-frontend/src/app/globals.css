@@ -4,9 +4,17 @@
 
 html,
 body {
+  height: 100%;
   min-height: 100%;
   background: #fff;
   color: #191919;
+}
+
+@media (min-width: 900px) {
+  html,
+  body {
+    overflow: hidden;
+  }
 }
 
 a {
@@ -23,6 +31,7 @@ a {
   padding: 0 12px;
   background: #191919;
   color: #fff;
+  flex-shrink: 0;
 }
 
 @media (min-width: 900px) {
@@ -69,20 +78,46 @@ a {
   cursor: pointer;
 }
 
+.va-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (min-width: 900px) {
+  .va-app {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
 .va-layout {
   display: grid;
-  min-height: calc(100vh - 80px);
+  flex: 1;
+  min-height: 0;
 }
 
 @media (min-width: 900px) {
   .va-layout {
     grid-template-columns: 260px minmax(0, 1fr);
+    overflow: hidden;
   }
 }
 
 .va-side {
   background: #f4f5f6;
-  padding: 20px 0 48px;
+  padding: 16px 0 20px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 900px) {
+  .va-side {
+    height: 100%;
+    overflow-y: auto;
+    align-self: stretch;
+  }
 }
 
 .va-side a {
@@ -115,7 +150,8 @@ a {
 }
 
 .va-side-foot {
-  margin: 24px 20px 0;
+  margin: auto 20px 0;
+  padding-top: 16px;
 }
 
 .va-side-foot p {
@@ -131,25 +167,49 @@ a {
 }
 
 .va-main {
-  padding: 28px 20px 72px;
+  padding: 16px 16px 16px;
+  min-width: 0;
 }
 
 @media (min-width: 900px) {
   .va-main {
-    padding: 40px 48px 80px;
+    padding: 20px 28px 16px;
+    overflow-y: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
   }
 }
 
+.va-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .va-page {
+    height: 100%;
+  }
+}
+
+.va-page-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
 .va-title {
-  margin: 0 0 8px;
-  font-size: clamp(32px, 4vw, 44px);
+  margin: 0 0 6px;
+  font-size: clamp(26px, 3vw, 32px);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
 }
 
 .va-sub {
-  margin: 0 0 28px;
+  margin: 0 0 16px;
   color: #6b7280;
 }
 
@@ -159,7 +219,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .va-btn {
@@ -250,7 +310,7 @@ a {
 }
 
 .va-table th {
-  padding: 12px 14px;
+  padding: 8px 12px;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -260,7 +320,7 @@ a {
 }
 
 .va-table td {
-  padding: 14px;
+  padding: 8px 12px;
   border-top: 1px solid #ececec;
 }
 
@@ -415,16 +475,17 @@ a {
 .va-foot {
   background: #181818;
   color: #fff;
-  padding: 28px 20px;
+  padding: 12px 20px;
   font-size: 12px;
   letter-spacing: 0.04em;
+  flex-shrink: 0;
 }
 
 .va-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .va-filters .va-input,
@@ -452,7 +513,8 @@ a {
 .va-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
+  align-content: start;
 }
 
 @media (min-width: 800px) {
@@ -463,19 +525,21 @@ a {
 
 .va-media-card {
   border: 1px solid #e5e5e5;
+  background: #fff;
 }
 
 .va-media-card img {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
-  background: #f4f5f6;
+  object-fit: contain;
+  background: #fff;
 }
 
 .va-media-card p {
   margin: 0;
-  padding: 10px 12px;
-  font-size: 13px;
+  padding: 8px 10px;
+  font-size: 12px;
+  border-top: 1px solid #ececec;
 }
 
 .va-stock {
@@ -484,5 +548,41 @@ a {
   padding: 0 8px;
   border: 1px solid #c8c8c8;
   text-align: center;
+}
+
+.va-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #ececec;
+  background: #fff;
+}
+
+.va-pager button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #191919;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.va-pager button:disabled {
+  border-color: #d8d8d8;
+  color: #c8c8c8;
+  cursor: default;
+}
+
+.va-pager span {
+  min-width: 72px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 

@@ -4,12 +4,13 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { forgetProducts, loadCategories, peekCategories } from "@/lib/admin-cache";
 import type { Category, Product } from "@/lib/types";
 
 export function ProductForm({ product }: { product?: Product }) {
   const { token } = useAuth();
   const router = useRouter();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>(() => peekCategories() ?? []);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -29,7 +30,7 @@ export function ProductForm({ product }: { product?: Product }) {
 
   useEffect(() => {
     if (!token) return;
-    api.categories(token).then((cats) => {
+    loadCategories(() => api.categories(token)).then((cats) => {
       setCategories(cats);
       if (!form.categoryId && cats[0]) {
         setForm((prev) => ({ ...prev, categoryId: String(cats[0].id) }));
@@ -70,6 +71,7 @@ export function ProductForm({ product }: { product?: Product }) {
       } else {
         await api.createProduct(token, body);
       }
+      forgetProducts();
       router.push("/products");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");

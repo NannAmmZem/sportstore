@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { InventoryItem } from "@/lib/types";
+import { Pager, usePager } from "@/components/Pager";
 
 export default function InventoryPage() {
   const { token } = useAuth();
@@ -29,6 +30,12 @@ export default function InventoryPage() {
     });
   }, [items, query, lowOnly]);
 
+  const pager = usePager(visible);
+
+  useEffect(() => {
+    pager.setPage(1);
+  }, [query, lowOnly]);
+
   async function saveStock(variantId: number, stock: number) {
     if (!token) return;
     const updated = await api.updateStock(token, variantId, Math.max(0, stock));
@@ -36,7 +43,7 @@ export default function InventoryPage() {
   }
 
   return (
-    <div>
+    <div className="va-page">
       <h1 className="va-title">Inventory</h1>
       <p className="va-sub">
         {visible.length} of {items.length} sizes · {items.filter((i) => i.lowStock).length} low stock
@@ -49,7 +56,7 @@ export default function InventoryPage() {
           Low stock only
         </label>
       </div>
-      <div className="va-table-wrap">
+      <div className="va-table-wrap va-page-body">
         <table className="va-table">
           <thead>
             <tr>
@@ -61,7 +68,7 @@ export default function InventoryPage() {
             </tr>
           </thead>
           <tbody>
-            {visible.slice(0, 400).map((item) => (
+            {pager.slice.map((item) => (
               <tr key={item.variantId}>
                 <td>{item.productName}</td>
                 <td>{item.category}</td>
@@ -85,7 +92,7 @@ export default function InventoryPage() {
           </tbody>
         </table>
       </div>
-      {visible.length > 400 ? <p className="va-muted">Showing first 400 matches. Narrow search to see more.</p> : null}
+      <Pager page={pager.page} pages={pager.pages} onPrev={pager.prev} onNext={pager.next} />
     </div>
   );
 }

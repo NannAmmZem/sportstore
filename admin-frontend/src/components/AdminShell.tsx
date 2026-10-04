@@ -174,7 +174,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="va-app">
       <header className="va-top">
         <Link href={isLogin ? "/login" : "/"} className="va-logo">
           VANNA

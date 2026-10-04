@@ -13,6 +13,21 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     Optional<Product> findBySlug(String slug);
 
     @Query("""
+            SELECT p FROM Product p
+            LEFT JOIN FETCH p.category
+            ORDER BY p.createdAt DESC
+            """)
+    List<Product> findAllWithCategory();
+
+    @Query("""
+            SELECT DISTINCT p FROM Product p
+            LEFT JOIN FETCH p.category
+            LEFT JOIN FETCH p.variants
+            WHERE p.id = :id
+            """)
+    Optional<Product> findByIdWithDetails(@Param("id") Long id);
+
+    @Query("""
             SELECT DISTINCT p FROM Product p
             LEFT JOIN FETCH p.category
             LEFT JOIN FETCH p.variants

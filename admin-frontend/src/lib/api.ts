@@ -45,6 +45,7 @@ export const api = {
   login: (email: string, password: string) =>
     request<AuthResponse>("/api/auth/login", { method: "POST", body: { email, password } }),
   products: (token: string) => request<Product[]>("/api/admin/products", { token }),
+  product: (token: string, id: number) => request<Product>(`/api/admin/products/${id}`, { token }),
   createProduct: (token: string, body: unknown) =>
     request<Product>("/api/admin/products", { method: "POST", token, body }),
   updateProduct: (token: string, id: number, body: unknown) =>

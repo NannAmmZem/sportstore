@@ -25,7 +25,7 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public List<ProductDtos.ProductResponse> listAll() {
-        return productRepository.findAll().stream().map(ProductMapper::toResponse).toList();
+        return productRepository.findAllWithCategory().stream().map(ProductMapper::toListResponse).toList();
     }
 
     @Transactional(readOnly = true)
@@ -79,7 +79,7 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public ProductDtos.ProductResponse getById(Long id) {
-        Product product = productRepository.findById(id)
+        Product product = productRepository.findByIdWithDetails(id)
                 .orElseThrow(() -> new IllegalArgumentException("Product not found"));
         return ProductMapper.toResponse(product);
     }

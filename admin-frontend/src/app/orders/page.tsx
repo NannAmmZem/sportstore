@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Order } from "@/lib/types";
+import { Pager, usePager } from "@/components/Pager";
 
 const STATUSES = ["PENDING", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"];
 
@@ -32,6 +33,12 @@ export default function OrdersPage() {
     });
   }, [orders, status, query]);
 
+  const pager = usePager(visible);
+
+  useEffect(() => {
+    pager.setPage(1);
+  }, [query, status]);
+
   async function updateStatus(id: number, next: string) {
     if (!token) return;
     await api.updateOrderStatus(token, id, next);
@@ -45,7 +52,7 @@ export default function OrdersPage() {
   }
 
   return (
-    <div>
+    <div className="va-page">
       <h1 className="va-title">Orders</h1>
       <p className="va-sub">{visible.length} of {orders.length} orders</p>
       {error ? <p className="va-error">{error}</p> : null}
@@ -58,8 +65,8 @@ export default function OrdersPage() {
           ))}
         </select>
       </div>
-      <div className="va-list">
-        {visible.map((order) => (
+      <div className="va-list va-page-body">
+        {pager.slice.map((order) => (
           <article key={order.id} className="va-item" style={{ alignItems: "flex-start", display: "block" }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>
               <div>
@@ -94,6 +101,7 @@ export default function OrdersPage() {
           </article>
         ))}
       </div>
+      <Pager page={pager.page} pages={pager.pages} onPrev={pager.prev} onNext={pager.next} />
     </div>
   );
 }

@@ -22,6 +22,11 @@ public class AdminProductController {
         return productService.listAll();
     }
 
+    @GetMapping("/{id}")
+    public ProductDtos.ProductResponse get(@PathVariable Long id) {
+        return productService.getById(id);
+    }
+
     @PostMapping
     public ProductDtos.ProductResponse create(@Valid @RequestBody ProductDtos.ProductRequest request) {
         return productService.create(request);
