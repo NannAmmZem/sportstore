@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { getWishlist } from "@/lib/wishlist";
 import { SearchOverlay } from "./SearchOverlay";
 import { MobileNav } from "./MobileNav";
+import { AccountMenu } from "./AccountMenu";
 
 function IconSearch({ className = "h-[18px] w-[18px]" }: { className?: string }) {
   return (
@@ -33,15 +34,6 @@ function IconCart() {
       <path d="M5.8 6.8h13.8l-1.5 8.4H7.4L5.8 6.8z" />
       <circle cx="9.2" cy="19.2" r="1.25" />
       <circle cx="16.4" cy="19.2" r="1.25" />
-    </svg>
-  );
-}
-
-function IconUser() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-      <circle cx="12" cy="8" r="3.4" />
-      <path d="M5.2 19.5c1.2-3.2 3.8-4.8 6.8-4.8s5.6 1.6 6.8 4.8" />
     </svg>
   );
 }
@@ -77,7 +69,7 @@ function MegaMenu({ item }: { item: NavItem }) {
 }
 
 export function Header() {
-  const { user, logout, token } = useAuth();
+  const { token } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -173,15 +165,7 @@ export function Header() {
             <IconCart />
             <span className="absolute right-1 top-1 text-[10px] font-bold leading-none">{cartCount}</span>
           </Link>
-          {user ? (
-            <button type="button" onClick={logout} className="flex h-10 w-10 items-center justify-center" aria-label="Logout">
-              <IconUser />
-            </button>
-          ) : (
-            <Link href="/login" aria-label="Account" className="flex h-10 w-10 items-center justify-center">
-              <IconUser />
-            </Link>
-          )}
+          <AccountMenu onOpen={() => setActive(null)} />
         </div>
       </div>
 
