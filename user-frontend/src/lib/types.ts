@@ -61,6 +61,7 @@ export type Cart = {
 export type Order = {
   id: number;
   status: string;
+  paymentMethod?: string | null;
   totalAmount: number;
   shippingName: string;
   shippingAddress: string;

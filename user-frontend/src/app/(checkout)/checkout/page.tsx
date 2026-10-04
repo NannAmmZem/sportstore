@@ -38,8 +38,12 @@ export default function CheckoutPage() {
     setLoading(true);
     setError("");
     try {
-      await api.checkout(token, form);
-      router.push("/account/orders");
+      const order = await api.checkout(token, { ...form, paymentMethod: method });
+      if (method === "khqr") {
+        router.push(`/checkout/pay/${order.id}`);
+      } else {
+        router.push(`/checkout/payway/${order.id}`);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Checkout failed");
     } finally {
@@ -51,7 +55,7 @@ export default function CheckoutPage() {
     <Page>
       <div className="mx-auto max-w-xl">
         <h1 className="font-display text-4xl font-extrabold uppercase">Checkout</h1>
-        <p className="mt-2 text-neutral-600">Pay with KHQR or ABA PayWay.</p>
+        <p className="mt-2 text-neutral-600">Pay with Bakong KHQR or ABA PayWay.</p>
         <form onSubmit={onSubmit} className="mt-8 space-y-4 border border-neutral-200 p-8">
           {(
             [
@@ -101,7 +105,7 @@ export default function CheckoutPage() {
             disabled={loading}
             className="w-full bg-black py-3 text-sm font-bold uppercase text-white disabled:opacity-50"
           >
-            {loading ? "Placing order..." : "Place order"}
+            {loading ? "Placing order..." : method === "khqr" ? "Continue to KHQR" : "Continue to PayWay"}
           </button>
         </form>
       </div>

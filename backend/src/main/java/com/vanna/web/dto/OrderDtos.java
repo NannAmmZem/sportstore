@@ -18,7 +18,9 @@ public final class OrderDtos {
             @NotBlank String shippingAddress,
             @NotBlank String shippingCity,
             @NotBlank String shippingPostalCode,
-            @NotBlank String shippingCountry
+            @NotBlank String shippingCountry,
+            /** khqr | aba — defaults to khqr when omitted */
+            String paymentMethod
     ) {
     }
 
@@ -38,6 +40,7 @@ public final class OrderDtos {
     public record OrderResponse(
             Long id,
             OrderStatus status,
+            String paymentMethod,
             BigDecimal totalAmount,
             String shippingName,
             String shippingAddress,

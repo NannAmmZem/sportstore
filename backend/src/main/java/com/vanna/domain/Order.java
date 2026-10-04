@@ -23,6 +23,10 @@ public class Order {
     @Column(nullable = false)
     private OrderStatus status;
 
+    /** khqr | aba */
+    @Column(length = 20)
+    private String paymentMethod;
+
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
@@ -70,6 +74,8 @@ public class Order {
     public void setUser(User user) { this.user = user; }
     public OrderStatus getStatus() { return status; }
     public void setStatus(OrderStatus status) { this.status = status; }
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
     public String getShippingName() { return shippingName; }
@@ -92,6 +98,7 @@ public class Order {
 
         public Builder user(User user) { order.user = user; return this; }
         public Builder status(OrderStatus status) { order.status = status; return this; }
+        public Builder paymentMethod(String paymentMethod) { order.paymentMethod = paymentMethod; return this; }
         public Builder totalAmount(BigDecimal totalAmount) { order.totalAmount = totalAmount; return this; }
         public Builder shippingName(String shippingName) { order.shippingName = shippingName; return this; }
         public Builder shippingAddress(String shippingAddress) { order.shippingAddress = shippingAddress; return this; }

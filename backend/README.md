@@ -54,8 +54,27 @@ docker run --rm -p 8080:8080 \
 | `SPRING_DATASOURCE_PASSWORD` | Neon database password |
 | `VANNA_CORS_ALLOWED_ORIGINS` | `https://vanna-cambodia.vercel.app,https://vanna-cambodiaadmin.vercel.app` |
 | `VANNA_JWT_SECRET` | Long random string (32+ characters) |
+| `BAKONG_BASE_URL` | `https://api-bakong.nbc.gov.kh` |
+| `BAKONG_TOKEN` | Bakong API JWT |
+| `BAKONG_RECEIVE_ACCOUNT` | e.g. `vanna_khat@bkrt` |
+| `BAKONG_MERCHANT_NAME` | `VANNA Store` |
+| `BAKONG_MERCHANT_CITY` | `Phnom Penh` |
+| `BAKONG_CURRENCY` | `KHR` (catalog USD × `BAKONG_USD_TO_KHR`) |
+| `BAKONG_EXPIRES_IN` | QR lifetime seconds (default `300`) |
+| `BAKONG_VERIFY_SSL` | `true` |
+| `BAKONG_CA_BUNDLE` | Optional PEM path (Docker default `/app/storage/credentials/cacert.pem`) |
+| `KHQR_NODE_BINARY` | `node` (Docker) or full path on Windows/macOS |
+| `BAKONG_USD_TO_KHR` | FX rate for KHQR amount (default `4100`) |
+| `ABA_PAYWAY_BASE_URL` | `https://checkout-sandbox.payway.com.kh` (live: `https://checkout.payway.com.kh`) |
+| `ABA_PAYWAY_MERCHANT_ID` | PayWay merchant id |
+| `ABA_PAYWAY_API_KEY` | PayWay Public Key (HMAC-SHA512) |
+| `ABA_PAYWAY_CURRENCY` | `USD` or `KHR` |
+| `VANNA_SHOP_URL` | Shop origin for cancel/success URLs |
+| `VANNA_API_PUBLIC_URL` | Public API origin for PayWay callback (HTTPS, domain must be whitelisted) |
 
 Railway injects `PORT` automatically. The app binds to `${PORT:8080}`.
+
+KHQR generation uses `backend/node-khqr` (Node + `ts-khqr`). The Docker image installs Node for this.
 
 ### Neon JDBC URL
 

@@ -12,9 +12,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 @Service
 public class OrderService {
+
+    private static final Set<String> METHODS = Set.of("khqr", "aba");
 
     private final OrderRepository orderRepository;
     private final CartRepository cartRepository;
@@ -44,9 +48,13 @@ public class OrderService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
+        String method = normalizeMethod(request.paymentMethod());
+        OrderStatus initialStatus = OrderStatus.PENDING;
+
         Order order = Order.builder()
                 .user(user)
-                .status(OrderStatus.PAID)
+                .status(initialStatus)
+                .paymentMethod(method)
                 .shippingName(request.shippingName())
                 .shippingAddress(request.shippingAddress())
                 .shippingCity(request.shippingCity())
@@ -105,6 +113,17 @@ public class OrderService {
         return toResponse(orderRepository.save(order));
     }
 
+    private static String normalizeMethod(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "khqr";
+        }
+        String method = raw.trim().toLowerCase(Locale.ROOT);
+        if (!METHODS.contains(method)) {
+            throw new IllegalArgumentException("Unsupported payment method: " + raw);
+        }
+        return method;
+    }
+
     private OrderDtos.OrderResponse toResponse(Order order) {
         List<OrderDtos.OrderItemResponse> items = order.getItems().stream()
                 .map(item -> new OrderDtos.OrderItemResponse(
@@ -119,6 +138,7 @@ public class OrderService {
         return new OrderDtos.OrderResponse(
                 order.getId(),
                 order.getStatus(),
+                order.getPaymentMethod(),
                 order.getTotalAmount(),
                 order.getShippingName(),
                 order.getShippingAddress(),

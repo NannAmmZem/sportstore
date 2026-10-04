@@ -88,7 +88,61 @@ export const api = {
       shippingCity: string;
       shippingPostalCode: string;
       shippingCountry: string;
+      paymentMethod?: "khqr" | "aba";
     }
   ) => request<Order>("/api/orders", { method: "POST", token, body: payload }),
   myOrders: (token: string) => request<Order[]>("/api/orders/me", { token }),
+  createBakongPayment: (token: string, orderId: number) =>
+    request<BakongPayment>("/api/payments/bakong/create", {
+      method: "POST",
+      token,
+      body: { orderId },
+    }),
+  bakongPaymentStatus: (token: string, paymentId: number) =>
+    request<BakongStatusResponse>(`/api/payments/bakong/status/${paymentId}`, { token }),
+  createPaywayPayment: (token: string, orderId: number) =>
+    request<PaywayCheckout>("/api/payments/payway/create", {
+      method: "POST",
+      token,
+      body: { orderId },
+    }),
+  paywayPaymentStatus: (token: string, paymentId: number) =>
+    request<PaywayStatusResponse>(`/api/payments/payway/status/${paymentId}`, { token }),
+};
+
+export type BakongPayment = {
+  paymentId: number;
+  status: string;
+  billNumber: string;
+  qrString: string;
+  md5: string;
+  expiresAt: string;
+  amount: number;
+  currency: string;
+  orderId: number;
+};
+
+export type BakongStatusResponse = {
+  status: string;
+  message?: string | null;
+  payment?: BakongPayment | null;
+};
+
+export type PaywayCheckout = {
+  paymentId: number;
+  orderId: number;
+  status: string;
+  tranId: string;
+  amount: number;
+  currency: string;
+  purchaseUrl: string;
+  checkoutScriptUrl: string;
+  form: Record<string, string>;
+};
+
+export type PaywayStatusResponse = {
+  status: string;
+  paymentStatus?: string | null;
+  message?: string | null;
+  payment?: PaywayCheckout | null;
 };

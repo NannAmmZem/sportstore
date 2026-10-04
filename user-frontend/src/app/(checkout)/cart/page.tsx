@@ -30,7 +30,8 @@ export default function CartPage() {
 
   async function updateQty(itemId: number, quantity: number) {
     if (!token) return;
-    const updated = await api.updateCartItem(token, itemId, quantity);
+    if (!Number.isFinite(quantity) || quantity < 1) return;
+    const updated = await api.updateCartItem(token, itemId, Math.floor(quantity));
     setCart(updated);
   }
 
