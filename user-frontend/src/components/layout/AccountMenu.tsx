@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "@/lib/api";
+import { saveProfile } from "@/lib/account-store";
 import { useAuth } from "@/lib/auth";
 import { CambodiaFlag } from "./CambodiaFlag";
 import "./account-menu.css";
@@ -108,6 +109,7 @@ export function AccountMenu({ onOpen }: { onOpen?: () => void }) {
       const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
       const auth = await api.register(email, password, fullName);
       setAuth(auth);
+      saveProfile(auth.userId, { firstName: firstName.trim(), lastName: lastName.trim(), notify: mailList });
       close();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create account");
@@ -152,7 +154,7 @@ export function AccountMenu({ onOpen }: { onOpen?: () => void }) {
         <div className={`acct-panel ${view !== "menu" ? "is-form" : ""}`} role="dialog" aria-label="Account">
           {view === "menu" ? (
             <>
-              <Link href={user ? "/orders" : "/login"} className="acct-link" onClick={close}>
+              <Link href={user ? "/account" : "/login"} className="acct-link" onClick={close}>
                 My Account
               </Link>
               <Link href="/shop" className="acct-link" onClick={close}>
@@ -161,7 +163,7 @@ export function AccountMenu({ onOpen }: { onOpen?: () => void }) {
               <Link href="/login" className="acct-link" onClick={close}>
                 Contact Us
               </Link>
-              <Link href="/wishlist" className="acct-link" onClick={close}>
+              <Link href="/account/wishlist" className="acct-link" onClick={close}>
                 Wishlist
               </Link>
               <div className="acct-lang">

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
+import { saveProfile } from "@/lib/account-store";
 import { useAuth } from "@/lib/auth";
 import "./account-auth.css";
 
@@ -28,7 +29,7 @@ function EyeIcon({ off }: { off?: boolean }) {
 }
 
 export function AccountAuth({ tab }: { tab: "login" | "join" }) {
-  const { setAuth } = useAuth();
+  const { setAuth, user, ready } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,6 +46,10 @@ export function AccountAuth({ tab }: { tab: "login" | "join" }) {
   const joinReady =
     firstName.trim().length > 0 && lastName.trim().length > 0 && email.trim().length > 0 && password.length >= 6;
 
+  useEffect(() => {
+    if (ready && user) router.replace("/account");
+  }, [ready, user, router]);
+
   async function onLogin(event: FormEvent) {
     event.preventDefault();
     setLoading(true);
@@ -52,7 +57,7 @@ export function AccountAuth({ tab }: { tab: "login" | "join" }) {
     try {
       const auth = await api.login(email, password);
       setAuth(auth);
-      router.push("/shop");
+      router.push("/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {
@@ -67,7 +72,8 @@ export function AccountAuth({ tab }: { tab: "login" | "join" }) {
     try {
       const auth = await api.register(email, password, `${firstName.trim()} ${lastName.trim()}`.trim());
       setAuth(auth);
-      router.push("/shop");
+      saveProfile(auth.userId, { firstName: firstName.trim(), lastName: lastName.trim(), notify: mailList });
+      router.push("/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create account");
     } finally {

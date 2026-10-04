@@ -37,7 +37,7 @@ export default function CheckoutPage() {
     setError("");
     try {
       await api.checkout(token, form);
-      router.push("/orders");
+      router.push("/account/orders");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Checkout failed");
     } finally {

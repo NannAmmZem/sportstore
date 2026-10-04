@@ -155,7 +155,7 @@ export function Header() {
           <button type="button" aria-label="Search" className="p-2 lg:hidden" onClick={() => setSearchOpen(true)}>
             <IconSearch className="h-6 w-6" />
           </button>
-          <Link href="/wishlist" aria-label="Wishlist" className="relative hidden h-10 w-10 items-center justify-center lg:flex">
+          <Link href="/account/wishlist" aria-label="Wishlist" className="relative hidden h-10 w-10 items-center justify-center lg:flex">
             <IconHeart />
             {wishCount > 0 ? (
               <span className="absolute right-1 top-1 text-[10px] font-bold leading-none">{wishCount}</span>

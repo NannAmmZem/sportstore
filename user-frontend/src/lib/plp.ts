@@ -123,7 +123,8 @@ export function isCatalogPath(segments: string[]): boolean {
     path.startsWith("checkout") ||
     path.startsWith("orders") ||
     path.startsWith("wishlist") ||
-    path.startsWith("register")
+    path.startsWith("register") ||
+    path.startsWith("account")
   ) {
     return false;
   }

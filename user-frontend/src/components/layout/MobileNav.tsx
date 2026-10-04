@@ -85,7 +85,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             </nav>
 
             <nav className="mn-util">
-              <Link href={user ? "/orders" : "/login"} onClick={onClose}>
+              <Link href={user ? "/account" : "/login"} onClick={onClose}>
                 My Account
               </Link>
               <Link href="/shop" onClick={onClose}>
@@ -94,7 +94,7 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
               <Link href="/login" onClick={onClose}>
                 Contact Us
               </Link>
-              <Link href="/wishlist" onClick={onClose}>
+              <Link href="/account/wishlist" onClick={onClose}>
                 Wishlist
               </Link>
             </nav>
