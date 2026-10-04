@@ -13,6 +13,17 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 const STORAGE_KEY = "vanna_admin_auth";
+const SESSION_COOKIE = "vanna_admin=1; Path=/; Max-Age=604800; SameSite=Lax";
+
+function writeSessionCookie() {
+  if (typeof document === "undefined") return;
+  document.cookie = SESSION_COOKIE;
+}
+
+function clearSessionCookie() {
+  if (typeof document === "undefined") return;
+  document.cookie = "vanna_admin=; Path=/; Max-Age=0; SameSite=Lax";
+}
 
 function readStoredAuth(): AuthResponse | null {
   if (typeof window === "undefined") return null;
@@ -45,18 +56,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (parsed) {
       setToken(parsed.token);
       setUser(toUser(parsed));
+      writeSessionCookie();
     }
     setReady(true);
   }, []);
 
   const setAuth = useCallback((auth: AuthResponse) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(auth));
+    writeSessionCookie();
     setToken(auth.token);
     setUser(toUser(auth));
   }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY);
+    clearSessionCookie();
     setToken(null);
     setUser(null);
   }, []);

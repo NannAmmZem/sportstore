@@ -257,22 +257,22 @@ public class AdminHubService {
 
     @Transactional(readOnly = true)
     public AdminHubDtos.AnalyticsResponse analytics() {
-        List<Order> orders = orderRepository.findAllWithItems();
-        BigDecimal revenue = orders.stream()
-                .filter(o -> o.getStatus() != OrderStatus.CANCELLED)
-                .map(Order::getTotalAmount)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
         Map<String, Long> byStatus = new LinkedHashMap<>();
         for (OrderStatus status : OrderStatus.values()) {
-            byStatus.put(status.name(), orders.stream().filter(o -> o.getStatus() == status).count());
+            byStatus.put(status.name(), 0L);
+        }
+        for (Object[] row : orderRepository.countGroupedByStatus()) {
+            OrderStatus status = (OrderStatus) row[0];
+            long count = ((Number) row[1]).longValue();
+            byStatus.put(status.name(), count);
         }
         return new AdminHubDtos.AnalyticsResponse(
                 productRepository.count(),
                 categoryRepository.count(),
-                orders.size(),
+                orderRepository.count(),
                 userRepository.countByRole(Role.ROLE_USER),
                 userRepository.countByRole(Role.ROLE_ADMIN),
-                revenue,
+                orderRepository.sumTotalWhereStatusNot(OrderStatus.CANCELLED),
                 variantRepository.countByStockLessThanEqual(LOW_STOCK),
                 returnRepository.countByStatus("REQUESTED"),
                 promotionRepository.countByActiveTrue(),

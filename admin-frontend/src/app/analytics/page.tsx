@@ -2,18 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { loadAnalytics, peekAnalytics } from "@/lib/admin-cache";
 import { useAuth } from "@/lib/auth";
 import type { Analytics } from "@/lib/types";
 
 export default function AnalyticsPage() {
   const { token } = useAuth();
-  const [data, setData] = useState<Analytics | null>(null);
+  const [data, setData] = useState<Analytics | null>(() => peekAnalytics());
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!token) return;
-    api
-      .analytics(token)
+    loadAnalytics(() => api.analytics(token))
       .then(setData)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load analytics"));
   }, [token]);

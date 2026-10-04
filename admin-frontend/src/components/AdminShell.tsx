@@ -157,27 +157,34 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function AdminShell({ children }: { children: ReactNode }) {
+export function AdminShell({ children, hasSession = false }: { children: ReactNode; hasSession?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
   const { token, user, ready, logout } = useAuth();
   const isLogin = pathname === "/login";
+  const authed = Boolean(token && user?.role === "ROLE_ADMIN");
+  const showShell = !isLogin && (authed || (hasSession && !ready));
 
-  useEffect(() => {
-    if (!ready || isLogin) return;
-    if (!token || user?.role !== "ROLE_ADMIN") {
-      router.replace("/login");
-    }
-  }, [ready, token, user, isLogin, router]);
-
-  useEffect(() => {
-    if (!token) return;
-    prefetchAdminLists(token, {
+  function lists() {
+    if (!token) return null;
+    return {
+      analytics: () => api.analytics(token),
       products: () => api.products(token),
       categories: () => api.categories(token),
       inventory: () => api.inventory(token),
       media: () => api.media(token),
-    });
+    };
+  }
+
+  useEffect(() => {
+    if (!ready || isLogin) return;
+    if (!authed) router.replace("/login");
+  }, [ready, authed, isLogin, router]);
+
+  useEffect(() => {
+    const fetchers = lists();
+    if (!fetchers) return;
+    prefetchAdminLists(token!, fetchers);
   }, [token]);
 
   function onLogout() {
@@ -186,13 +193,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
   }
 
   function warm(href: string) {
-    if (!token) return;
-    prefetchAdminRoute(href, token, {
-      products: () => api.products(token),
-      categories: () => api.categories(token),
-      inventory: () => api.inventory(token),
-      media: () => api.media(token),
-    });
+    const fetchers = lists();
+    if (!fetchers || !token) return;
+    prefetchAdminRoute(href, token, fetchers);
   }
 
   return (
@@ -213,9 +216,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
       {isLogin ? (
         <main className="flex flex-1">{children}</main>
-      ) : !ready || !token || user?.role !== "ROLE_ADMIN" ? (
-        <p className="va-loading">Loading...</p>
-      ) : (
+      ) : showShell ? (
         <div className="va-layout flex-1">
           <aside className="va-side">
             {NAV.map((group) => (
@@ -240,7 +241,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             ))}
             <div className="va-side-foot">
               <p>Signed in</p>
-              <span>{user.email}</span>
+              <span>{user?.email}</span>
               <button type="button" className="va-btn va-btn-ghost" style={{ marginTop: 16 }} onClick={onLogout}>
                 Logout
               </button>
@@ -248,6 +249,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </aside>
           <main className="va-main">{children}</main>
         </div>
+      ) : (
+        <p className="va-loading">Loading...</p>
       )}
 
       <footer className="va-foot">

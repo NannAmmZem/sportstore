@@ -1,4 +1,4 @@
-import type { Category, InventoryItem, MediaItem, Product } from "./types";
+import type { Analytics, Category, InventoryItem, MediaItem, Product } from "./types";
 
 const TTL_MS = 5 * 60_000;
 
@@ -99,6 +99,7 @@ const productsBucket = emptyBucket<Product[]>();
 const categoriesBucket = emptyBucket<Category[]>();
 const inventoryBucket = emptyBucket<InventoryItem[]>();
 const mediaBucket = emptyBucket<MediaItem[]>();
+const analyticsBucket = emptyBucket<Analytics>();
 
 const productById = new Map<number, Product>();
 const productInflight = new Map<number, Promise<Product>>();
@@ -166,12 +167,23 @@ export function loadMedia(fetcher: () => Promise<MediaItem[]>, force = false) {
   return loadBucket(mediaBucket, "vanna_admin_media", fetcher, force);
 }
 
-export function prefetchAdminLists(token: string, fetchers: {
+export function peekAnalytics() {
+  return peekBucket(analyticsBucket, "vanna_admin_analytics");
+}
+export function loadAnalytics(fetcher: () => Promise<Analytics>, force = false) {
+  return loadBucket(analyticsBucket, "vanna_admin_analytics", fetcher, force);
+}
+
+type AdminFetchers = {
+  analytics: () => Promise<Analytics>;
   products: () => Promise<Product[]>;
   categories: () => Promise<Category[]>;
   inventory: () => Promise<InventoryItem[]>;
   media: () => Promise<MediaItem[]>;
-}) {
+};
+
+export function prefetchAdminLists(token: string, fetchers: AdminFetchers) {
+  void loadAnalytics(fetchers.analytics);
   void loadProducts(fetchers.products);
   void loadCategories(fetchers.categories);
   window.setTimeout(() => {
@@ -180,16 +192,8 @@ export function prefetchAdminLists(token: string, fetchers: {
   }, 250);
 }
 
-export function prefetchAdminRoute(
-  href: string,
-  token: string,
-  fetchers: {
-    products: () => Promise<Product[]>;
-    categories: () => Promise<Category[]>;
-    inventory: () => Promise<InventoryItem[]>;
-    media: () => Promise<MediaItem[]>;
-  },
-) {
+export function prefetchAdminRoute(href: string, token: string, fetchers: AdminFetchers) {
+  if (href === "/") void loadAnalytics(fetchers.analytics);
   if (href === "/products") void loadProducts(fetchers.products);
   if (href === "/categories") void loadCategories(fetchers.categories);
   if (href === "/inventory") void loadInventory(fetchers.inventory);
