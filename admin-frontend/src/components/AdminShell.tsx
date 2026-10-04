@@ -5,11 +5,40 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 
-const LINKS = [
-  { href: "/", label: "Dashboard", icon: "grid" },
-  { href: "/products", label: "Products", icon: "box" },
-  { href: "/categories", label: "Categories", icon: "tag" },
-  { href: "/orders", label: "Orders", icon: "list" },
+const NAV = [
+  {
+    label: "Commerce",
+    items: [
+      { href: "/", label: "Dashboard", icon: "grid" },
+      { href: "/products", label: "Products", icon: "box" },
+      { href: "/categories", label: "Categories", icon: "tag" },
+      { href: "/inventory", label: "Inventory", icon: "stack" },
+      { href: "/orders", label: "Orders", icon: "list" },
+      { href: "/returns", label: "Returns", icon: "undo" },
+    ],
+  },
+  {
+    label: "People",
+    items: [
+      { href: "/customers", label: "Customers", icon: "users" },
+      { href: "/staff", label: "Staff", icon: "badge" },
+    ],
+  },
+  {
+    label: "Merchandising",
+    items: [
+      { href: "/promotions", label: "Promotions", icon: "sale" },
+      { href: "/content", label: "Content", icon: "page" },
+      { href: "/media", label: "Media", icon: "image" },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { href: "/analytics", label: "Analytics", icon: "chart" },
+      { href: "/settings", label: "Settings", icon: "gear" },
+    ],
+  },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -37,6 +66,80 @@ function Icon({ name }: { name: string }) {
       <svg viewBox="0 0 24 24" {...common}>
         <path d="M3 12l9-9h7v7l-9 9-7-7z" />
         <circle cx="16.5" cy="7.5" r="1.2" />
+      </svg>
+    );
+  }
+  if (name === "stack") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M4 7l8-4 8 4-8 4-8-4z" />
+        <path d="M4 12l8 4 8-4M4 17l8 4 8-4" />
+      </svg>
+    );
+  }
+  if (name === "undo") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M9 7H5v4" />
+        <path d="M5 11a7 7 0 107-7" />
+      </svg>
+    );
+  }
+  if (name === "users") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5" />
+        <circle cx="17" cy="9" r="2.4" />
+        <path d="M16 14.6c2 .4 3.6 1.6 4.4 4.4" />
+      </svg>
+    );
+  }
+  if (name === "badge") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <circle cx="12" cy="8" r="3.2" />
+        <path d="M6 19c1.1-3 3.4-4.6 6-4.6s4.9 1.6 6 4.6" />
+      </svg>
+    );
+  }
+  if (name === "sale") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M5 12l7-8 7 8-7 8-7-8z" />
+        <circle cx="12" cy="12" r="1.4" />
+      </svg>
+    );
+  }
+  if (name === "page") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M7 4h7l5 5v11H7V4z" />
+        <path d="M14 4v5h5" />
+      </svg>
+    );
+  }
+  if (name === "image") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <rect x="4" y="5" width="16" height="14" />
+        <circle cx="9" cy="10" r="1.4" />
+        <path d="M8 17l4-4 3 3 2-2 3 3" />
+      </svg>
+    );
+  }
+  if (name === "chart") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M5 19V9M12 19V5M19 19v-7" />
+      </svg>
+    );
+  }
+  if (name === "gear") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.5 6.5l1.5 1.5M16 16l1.5 1.5M17.5 6.5L16 8M8 16l-1.5 1.5" />
       </svg>
     );
   }
@@ -77,21 +180,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           VANNA
         </Link>
         {!isLogin && token ? (
-          <>
-            <nav className="va-top-nav">
-              {LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-            <div className="va-top-tools">
-              <span>{user?.email}</span>
-              <button type="button" onClick={onLogout}>
-                Logout
-              </button>
-            </div>
-          </>
+          <div className="va-top-tools">
+            <span>{user?.email}</span>
+            <button type="button" onClick={onLogout}>
+              Logout
+            </button>
+          </div>
         ) : null}
       </header>
 
@@ -102,14 +196,19 @@ export function AdminShell({ children }: { children: ReactNode }) {
       ) : (
         <div className="va-layout flex-1">
           <aside className="va-side">
-            <nav>
-              {LINKS.map((link) => (
-                <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
-                  <Icon name={link.icon} />
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+            {NAV.map((group) => (
+              <div key={group.label}>
+                <p className="va-nav-label">{group.label}</p>
+                <nav>
+                  {group.items.map((link) => (
+                    <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
+                      <Icon name={link.icon} />
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            ))}
             <div className="va-side-foot">
               <p>Signed in</p>
               <span>{user.email}</span>

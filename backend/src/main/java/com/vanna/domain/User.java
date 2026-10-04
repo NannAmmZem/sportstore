@@ -25,6 +25,12 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    @Column(nullable = false, columnDefinition = "boolean default true")
+    private boolean enabled = true;
+
+    @Column(length = 40)
+    private String staffTitle;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -52,6 +58,7 @@ public class User {
         if (role == null) {
             role = Role.ROLE_USER;
         }
+        enabled = true;
     }
 
     public Long getId() { return id; }
@@ -64,6 +71,10 @@ public class User {
     public void setFullName(String fullName) { this.fullName = fullName; }
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
+    public boolean isEnabled() { return enabled; }
+    public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public String getStaffTitle() { return staffTitle; }
+    public void setStaffTitle(String staffTitle) { this.staffTitle = staffTitle; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 

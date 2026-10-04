@@ -1,44 +1,48 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import type { Analytics } from "@/lib/types";
 
 export default function DashboardPage() {
   const { token } = useAuth();
-  const [counts, setCounts] = useState({ products: 0, categories: 0, orders: 0 });
+  const [data, setData] = useState<Analytics | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!token) return;
-    Promise.all([api.products(token), api.categories(token), api.orders(token)])
-      .then(([products, categories, orders]) => {
-        setCounts({
-          products: products.length,
-          categories: categories.length,
-          orders: orders.length,
-        });
-      })
+    api
+      .analytics(token)
+      .then(setData)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load dashboard"));
   }, [token]);
 
-  const cards = [
-    { label: "Products", value: counts.products },
-    { label: "Categories", value: counts.categories },
-    { label: "Orders", value: counts.orders },
-  ];
+  const cards = data
+    ? [
+        { label: "Products", value: data.products, href: "/products" },
+        { label: "Orders", value: data.orders, href: "/orders" },
+        { label: "Revenue", value: `$${Number(data.revenue || 0).toFixed(0)}`, href: "/analytics" },
+        { label: "Customers", value: data.customers, href: "/customers" },
+        { label: "Low stock", value: data.lowStock, href: "/inventory" },
+        { label: "Returns", value: data.pendingReturns, href: "/returns" },
+        { label: "Promotions", value: data.activePromos, href: "/promotions" },
+        { label: "Staff", value: data.staff, href: "/staff" },
+      ]
+    : [];
 
   return (
     <div>
       <h1 className="va-title">Dashboard</h1>
-      <p className="va-sub">Catalog overview</p>
+      <p className="va-sub">Live store operations</p>
       {error ? <p className="va-error">{error}</p> : null}
       <div className="va-stats">
         {cards.map((card) => (
-          <div key={card.label} className="va-stat">
+          <Link key={card.label} href={card.href} className="va-stat">
             <span>{card.label}</span>
             <strong>{card.value}</strong>
-          </div>
+          </Link>
         ))}
       </div>
     </div>

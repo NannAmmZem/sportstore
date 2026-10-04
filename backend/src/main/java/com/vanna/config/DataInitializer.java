@@ -2,7 +2,10 @@ package com.vanna.config;
 
 import com.vanna.domain.*;
 import com.vanna.repository.CategoryRepository;
+import com.vanna.repository.ContentBlockRepository;
 import com.vanna.repository.ProductRepository;
+import com.vanna.repository.PromotionRepository;
+import com.vanna.repository.StoreSettingRepository;
 import com.vanna.repository.UserRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -18,17 +21,26 @@ public class DataInitializer implements CommandLineRunner {
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
+    private final PromotionRepository promotionRepository;
+    private final ContentBlockRepository contentBlockRepository;
+    private final StoreSettingRepository settingRepository;
     private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(
             UserRepository userRepository,
             CategoryRepository categoryRepository,
             ProductRepository productRepository,
+            PromotionRepository promotionRepository,
+            ContentBlockRepository contentBlockRepository,
+            StoreSettingRepository settingRepository,
             PasswordEncoder passwordEncoder
     ) {
         this.userRepository = userRepository;
         this.categoryRepository = categoryRepository;
         this.productRepository = productRepository;
+        this.promotionRepository = promotionRepository;
+        this.contentBlockRepository = contentBlockRepository;
+        this.settingRepository = settingRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -36,13 +48,24 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         if (!userRepository.existsByEmailIgnoreCase("admin@vanna.com")) {
-            userRepository.save(User.builder()
+            User admin = User.builder()
                     .email("admin@vanna.com")
                     .passwordHash(passwordEncoder.encode("Admin123!"))
                     .fullName("VANNA Admin")
                     .role(Role.ROLE_ADMIN)
-                    .build());
+                    .build();
+            admin.setStaffTitle("Admin");
+            userRepository.save(admin);
+        } else {
+            userRepository.findByEmailIgnoreCase("admin@vanna.com").ifPresent(admin -> {
+                if (admin.getStaffTitle() == null || admin.getStaffTitle().isBlank()) {
+                    admin.setStaffTitle("Admin");
+                    userRepository.save(admin);
+                }
+            });
         }
+
+        seedOps();
 
         if (categoryRepository.count() > 0) {
             return;
@@ -125,6 +148,57 @@ public class DataInitializer implements CommandLineRunner {
                 Gender.MEN, clothing, false,
                 List.of(variant("S", "Black", 20), variant("M", "Black", 24), variant("L", "Gray", 18))
         );
+    }
+
+    private void seedOps() {
+        if (settingRepository.count() == 0) {
+            settingRepository.save(new StoreSetting("storeName", "VANNA"));
+            settingRepository.save(new StoreSetting("currency", "USD"));
+            settingRepository.save(new StoreSetting("country", "Cambodia"));
+            settingRepository.save(new StoreSetting("supportEmail", "hello@vanna.com"));
+            settingRepository.save(new StoreSetting("promoBar", "GET FREE SHIPPING ON ORDERS $60+"));
+            settingRepository.save(new StoreSetting("shippingNote", "Free shipping on orders $60+. Returns within 30 days."));
+            settingRepository.save(new StoreSetting("taxNote", "Prices shown in USD. Duties may apply at delivery."));
+        }
+        if (promotionRepository.count() == 0) {
+            Promotion sale = new Promotion();
+            sale.setCode("VANNA20");
+            sale.setName("Member 20% off");
+            sale.setPercentOff(20);
+            sale.setMinOrder(new BigDecimal("60"));
+            sale.setStartsOn(java.time.LocalDate.now());
+            sale.setEndsOn(java.time.LocalDate.now().plusMonths(3));
+            sale.setActive(true);
+            promotionRepository.save(sale);
+
+            Promotion shipping = new Promotion();
+            shipping.setCode("FREESHIP");
+            shipping.setName("Free shipping from $60");
+            shipping.setPercentOff(0);
+            shipping.setMinOrder(new BigDecimal("60"));
+            shipping.setActive(true);
+            promotionRepository.save(shipping);
+        }
+        if (contentBlockRepository.count() == 0) {
+            saveBlock("PROMO_BAR", "Shipping offer", "GET FREE SHIPPING ON ORDERS $60+", "", "Shop", "/shop");
+            saveBlock("HERO", "Never not moving", "VANNA sport and lifestyle. Built for Cambodia.", "", "Shop now", "/shop");
+            saveBlock("TILE_1", "Women", "Shop the women's collection", "", "Shop women", "/women");
+            saveBlock("TILE_2", "Men", "Shop the men's collection", "", "Shop men", "/men");
+            saveBlock("TILE_3", "Kids", "Shop the kids collection", "", "Shop kids", "/kids");
+            saveBlock("FOOTER", "Support", "Questions about orders, shipping, or returns.", "", "Contact", "/login");
+        }
+    }
+
+    private void saveBlock(String slot, String title, String body, String imageUrl, String ctaLabel, String ctaHref) {
+        ContentBlock block = new ContentBlock();
+        block.setSlot(slot);
+        block.setTitle(title);
+        block.setBody(body);
+        block.setImageUrl(imageUrl);
+        block.setCtaLabel(ctaLabel);
+        block.setCtaHref(ctaHref);
+        block.setActive(true);
+        contentBlockRepository.save(block);
     }
 
     private Category saveCategory(String name, String slug, String description) {

@@ -15,6 +15,7 @@ public class UserPrincipal implements UserDetails {
     private final String password;
     private final String fullName;
     private final Collection<? extends GrantedAuthority> authorities;
+    private final boolean enabled;
 
     public UserPrincipal(User user) {
         this.id = user.getId();
@@ -22,6 +23,7 @@ public class UserPrincipal implements UserDetails {
         this.password = user.getPasswordHash();
         this.fullName = user.getFullName();
         this.authorities = List.of(new SimpleGrantedAuthority(user.getRole().name()));
+        this.enabled = user.isEnabled();
     }
 
     public Long getId() {
@@ -64,6 +66,6 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return enabled;
     }
 }

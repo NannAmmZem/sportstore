@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Order } from "@/lib/types";
@@ -10,6 +10,8 @@ const STATUSES = ["PENDING", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"];
 export default function OrdersPage() {
   const { token } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
+  const [status, setStatus] = useState("ALL");
+  const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
   async function load() {
@@ -21,19 +23,43 @@ export default function OrdersPage() {
     load().catch((err) => setError(err instanceof Error ? err.message : "Failed to load orders"));
   }, [token]);
 
-  async function updateStatus(id: number, status: string) {
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return orders.filter((order) => {
+      if (status !== "ALL" && order.status !== status) return false;
+      if (!q) return true;
+      return `${order.id} ${order.customerEmail} ${order.shippingName}`.toLowerCase().includes(q);
+    });
+  }, [orders, status, query]);
+
+  async function updateStatus(id: number, next: string) {
     if (!token) return;
-    await api.updateOrderStatus(token, id, status);
+    await api.updateOrderStatus(token, id, next);
     await load();
+  }
+
+  async function startReturn(order: Order) {
+    if (!token || !confirm(`Start a return for order #${order.id}?`)) return;
+    await api.createReturn(token, { orderId: order.id, reason: "Customer return request" });
+    window.location.href = "/returns";
   }
 
   return (
     <div>
       <h1 className="va-title">Orders</h1>
-      <p className="va-sub">{orders.length ? `${orders.length} orders` : "No orders yet"}</p>
+      <p className="va-sub">{visible.length} of {orders.length} orders</p>
       {error ? <p className="va-error">{error}</p> : null}
+      <div className="va-filters">
+        <input className="va-input" placeholder="Search email, name, order ID" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <select className="va-select" value={status} onChange={(e) => setStatus(e.target.value)}>
+          <option value="ALL">All statuses</option>
+          {STATUSES.map((item) => (
+            <option key={item}>{item}</option>
+          ))}
+        </select>
+      </div>
       <div className="va-list">
-        {orders.map((order) => (
+        {visible.map((order) => (
           <article key={order.id} className="va-item" style={{ alignItems: "flex-start", display: "block" }}>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>
               <div>
@@ -43,14 +69,20 @@ export default function OrdersPage() {
                 <p className="va-muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
                   {new Date(order.createdAt).toLocaleString()} · ${Number(order.totalAmount).toFixed(2)}
                 </p>
+                <p className="va-muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
+                  {order.shippingName}, {order.shippingAddress}, {order.shippingCity} {order.shippingPostalCode}, {order.shippingCountry}
+                </p>
               </div>
-              <select className="va-select" style={{ width: 180 }} value={order.status} onChange={(e) => updateStatus(order.id, e.target.value)}>
-                {STATUSES.map((status) => (
-                  <option key={status} value={status}>
-                    {status}
-                  </option>
-                ))}
-              </select>
+              <div>
+                <select className="va-select" style={{ width: 180 }} value={order.status} onChange={(e) => updateStatus(order.id, e.target.value)}>
+                  {STATUSES.map((item) => (
+                    <option key={item}>{item}</option>
+                  ))}
+                </select>
+                <button type="button" className="va-btn va-btn-ghost" style={{ display: "block", marginTop: 10 }} onClick={() => startReturn(order)}>
+                  Start return
+                </button>
+              </div>
             </div>
             <ul className="va-muted" style={{ margin: "12px 0 0", paddingLeft: 18, fontSize: 14 }}>
               {order.items.map((item) => (
