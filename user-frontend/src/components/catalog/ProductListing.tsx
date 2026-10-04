@@ -663,9 +663,7 @@ export function ProductListing({ products, meta }: { products: Product[]; meta: 
         ) : (
           <div className={`vanna-plp-grid cols-${cols}`}>
             {shown.map((product, index) => (
-              <Reveal key={product.id} delay={(index % 8) * 70} className="vanna-plp-card-in">
-                <ProductCard product={product} index={index} />
-              </Reveal>
+              <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         )}

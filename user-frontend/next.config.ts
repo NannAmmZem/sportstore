@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.puma.com" },
     ],
   },
+  experimental: {
+    staleTimes: {
+      dynamic: 60,
+      static: 180,
+    },
+  },
   async rewrites() {
     return [
       { source: "/us", destination: "/" },

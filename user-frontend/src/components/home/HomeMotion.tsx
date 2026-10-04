@@ -108,7 +108,7 @@ export function HomeCategorySlider({ compact = false }: { compact?: boolean }) {
       )}
       <div className="home-cats-rail" ref={ref}>
         {loop.map((cat, index) => (
-          <Link key={`${cat.title}-${index}`} href={cat.href} className="home-cats-card">
+          <Link key={`${cat.title}-${index}`} href={cat.href} prefetch className="home-cats-card">
             <span>{cat.title}</span>
           </Link>
         ))}

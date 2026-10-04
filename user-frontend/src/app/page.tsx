@@ -5,7 +5,7 @@ import { HomeRail } from "@/components/home/HomeRail";
 import { HomeCategorySlider, HomeMarquee, Reveal } from "@/components/home/HomeMotion";
 import "@/components/home/home.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 const TILES_NEW = [
   {
@@ -82,7 +82,7 @@ function Tile({
   image: string;
 }) {
   return (
-    <Link href={href} className="home-tile">
+    <Link href={href} prefetch className="home-tile">
       <div className="home-tile-media">
         <img src={image} alt={title} />
       </div>
@@ -136,13 +136,13 @@ export default async function HomePage() {
           </h2>
           <p>Suede forever</p>
           <div className="home-actions">
-            <Link href="/shop?gender=MEN" className="home-btn">
+            <Link href="/shop?gender=MEN" prefetch className="home-btn">
               Shop men
             </Link>
-            <Link href="/shop?gender=WOMEN" className="home-btn">
+            <Link href="/shop?gender=WOMEN" prefetch className="home-btn">
               Shop women
             </Link>
-            <Link href="/shop?gender=KIDS" className="home-btn">
+            <Link href="/shop?gender=KIDS" prefetch className="home-btn">
               Shop kids
             </Link>
           </div>
@@ -164,10 +164,10 @@ export default async function HomePage() {
             </h2>
             <p>The unscripted pack</p>
             <div className="home-actions">
-              <Link href="/shop?category=shoes" className="home-btn light">
+              <Link href="/shop?category=shoes" prefetch className="home-btn light">
                 Shop cleats
               </Link>
-              <Link href="/sport" className="home-btn light">
+              <Link href="/sport" prefetch className="home-btn light">
                 Shop soccer
               </Link>
             </div>

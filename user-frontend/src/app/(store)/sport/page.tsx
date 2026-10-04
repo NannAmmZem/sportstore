@@ -1,6 +1,6 @@
 import { ShopListing } from "@/components/catalog/ShopListing";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 export default async function SportPage() {
   return <ShopListing />;
