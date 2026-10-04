@@ -5,6 +5,8 @@ import { AccountShell } from "./AccountShell";
 import { loadProfile, saveProfile, type AccountProfile } from "@/lib/account-store";
 import { useAuth } from "@/lib/auth";
 
+const NOTIFY_COPY = "Yes, I'm all in. Let me know about the latest drops and exclusive offers just for me.";
+
 function Pencil() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7">
@@ -79,9 +81,7 @@ export function AccountSettings() {
             </button>
           </div>
           <p>
-            {profile.notify
-              ? "Yes, I'm all in. Let me know about the latest drops and exclusive offers just for me."
-              : "No marketing emails for now."}
+            {profile.notify ? NOTIFY_COPY : "No marketing emails for now."}
           </p>
         </section>
       </div>
@@ -109,7 +109,7 @@ export function AccountSettings() {
             ) : (
               <label className="aa-check" style={{ display: "flex", gap: 10, alignItems: "center" }}>
                 <input type="checkbox" checked={draft.notify} onChange={(e) => setDraft({ ...draft, notify: e.target.checked })} />
-                <span>Yes, I'm all in. Let me know about the latest drops and exclusive offers just for me.</span>
+                <span>{NOTIFY_COPY}</span>
               </label>
             )}
             <button type="submit" className="ad-save">
