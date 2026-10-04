@@ -41,9 +41,33 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   try {
     const product = await api.product((await params).slug);
-    return { title: `${displayProductName(product.name)} | VANNA` };
+    const title = displayProductName(product.name);
+    const description =
+      product.description?.trim() ||
+      `Shop ${title} — VANNA sportswear. Clothing, shoes, and accessories.`;
+    const images = product.imageUrl
+      ? [{ url: product.imageUrl, alt: title }]
+      : undefined;
+    return {
+      title,
+      description,
+      openGraph: {
+        type: "website",
+        siteName: "VANNA",
+        title: `${title} | VANNA`,
+        description,
+        url: `/products/${product.slug}`,
+        images,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${title} | VANNA`,
+        description,
+        images: product.imageUrl ? [product.imageUrl] : undefined,
+      },
+    };
   } catch {
-    return { title: "Product | VANNA" };
+    return { title: "Product" };
   }
 }
 
