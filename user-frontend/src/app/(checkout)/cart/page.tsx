@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Cart } from "@/lib/types";
 import { Page } from "@/components/layout/Page";
+import { PaymentLogos } from "@/components/payments/PaymentLogos";
 
 export default function CartPage() {
   const { token, ready } = useAuth();
@@ -92,9 +93,12 @@ export default function CartPage() {
               </div>
             ))}
           </div>
-          <div className="mt-8 flex items-center justify-between bg-black p-6 text-white">
-            <p className="text-lg font-bold uppercase">Total: ${Number(cart.totalAmount).toFixed(2)}</p>
-            <Link href="/checkout" className="bg-white px-6 py-3 text-sm font-bold uppercase text-black">
+          <div className="mt-8 flex flex-col gap-4 bg-black p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-lg font-bold uppercase">Total: ${Number(cart.totalAmount).toFixed(2)}</p>
+              <PaymentLogos variant="dark" className="mt-3" />
+            </div>
+            <Link href="/checkout" className="bg-white px-6 py-3 text-center text-sm font-bold uppercase text-black">
               Checkout
             </Link>
           </div>

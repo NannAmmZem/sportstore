@@ -8,6 +8,7 @@ import type { Product } from "@/lib/types";
 import { isWishlisted, toggleWishlist } from "@/lib/wishlist";
 import { displayProductName, productSubtitle } from "@/lib/plp";
 import { productImageSrc } from "@/lib/images";
+import { PaymentLogos } from "@/components/payments/PaymentLogos";
 
 const CLOTHING_SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"];
 const SHOE_SIZES = ["6", "7", "8", "9", "10", "11", "12", "13"];
@@ -48,7 +49,6 @@ export function ProductBuyBox({ product }: { product: Product }) {
     product.categorySlug === "shoes" ? SHOE_SIZES : product.categorySlug === "clothing" ? CLOTHING_SIZES : availableSizes;
   const shownSizes = Array.from(new Set([...sizeOptions, ...availableSizes]));
   const selected = product.variants.find((v) => v.size === size && v.color === color && v.stock > 0);
-  const pay = (Number(product.price) / 4).toFixed(2);
   const styleNo = String(100000 + product.id);
 
   async function handleAdd() {
@@ -156,9 +156,10 @@ export function ProductBuyBox({ product }: { product: Product }) {
       <p className="pdp-kicker">{subtitle}</p>
       {product.featured ? <span className="pdp-badge">New</span> : <div className="h-3" />}
       <p className="pdp-price">${Number(product.price).toFixed(2)}</p>
-      <p className="pdp-pay">
-        Or 4 payments of ${pay} by <span>Afterpay</span> or <span>Klarna</span>
-      </p>
+      <div className="pdp-pay">
+        Pay securely with
+        <PaymentLogos className="mt-2" />
+      </div>
 
       <p className="pdp-label">COLOR: {color}</p>
       <div className="pdp-swatches">

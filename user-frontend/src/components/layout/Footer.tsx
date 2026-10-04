@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FOOTER } from "@/lib/nav";
 import { CambodiaFlag } from "./CambodiaFlag";
+import { PaymentLogos } from "@/components/payments/PaymentLogos";
 
 function LinkList({ items }: { items: { label: string; href: string }[] }) {
   return (
@@ -59,6 +60,10 @@ export function Footer() {
       </nav>
 
       <div className="mx-auto max-w-[1440px] px-4 md:px-16 lg:px-24">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/20 py-5 md:flex-row">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">We accept</p>
+          <PaymentLogos variant="dark" />
+        </div>
         <div className="flex flex-col items-center gap-6 border-t border-white/20 py-6 md:grid md:grid-cols-3 md:items-center">
           <div className="flex items-center gap-5 text-white md:justify-start">
             <SocialIcon label="YouTube">
