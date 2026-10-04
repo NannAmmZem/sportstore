@@ -5,17 +5,17 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { MediaItem } from "@/lib/types";
 import { Pager, usePager } from "@/components/Pager";
+import { loadMedia, peekMedia } from "@/lib/admin-cache";
 
 export default function MediaPage() {
   const { token } = useAuth();
-  const [list, setList] = useState<MediaItem[]>([]);
+  const [list, setList] = useState<MediaItem[]>(() => peekMedia() ?? []);
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!token) return;
-    api
-      .media(token)
+    loadMedia(() => api.media(token))
       .then(setList)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load media"));
   }, [token]);

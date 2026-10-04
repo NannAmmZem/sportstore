@@ -5,18 +5,18 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { InventoryItem } from "@/lib/types";
 import { Pager, usePager } from "@/components/Pager";
+import { loadInventory, peekInventory, rememberInventory } from "@/lib/admin-cache";
 
 export default function InventoryPage() {
   const { token } = useAuth();
-  const [items, setItems] = useState<InventoryItem[]>([]);
+  const [items, setItems] = useState<InventoryItem[]>(() => peekInventory() ?? []);
   const [query, setQuery] = useState("");
   const [lowOnly, setLowOnly] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
     if (!token) return;
-    api
-      .inventory(token)
+    loadInventory(() => api.inventory(token))
       .then(setItems)
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load inventory"));
   }, [token]);
@@ -39,7 +39,11 @@ export default function InventoryPage() {
   async function saveStock(variantId: number, stock: number) {
     if (!token) return;
     const updated = await api.updateStock(token, variantId, Math.max(0, stock));
-    setItems((list) => list.map((item) => (item.variantId === variantId ? updated : item)));
+    setItems((list) => {
+      const next = list.map((item) => (item.variantId === variantId ? updated : item));
+      rememberInventory(next);
+      return next;
+    });
   }
 
   return (

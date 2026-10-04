@@ -4,17 +4,18 @@ import { FormEvent, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Category } from "@/lib/types";
+import { forgetCategories, loadCategories, peekCategories } from "@/lib/admin-cache";
 
 export default function CategoriesPage() {
   const { token } = useAuth();
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<Category[]>(() => peekCategories() ?? []);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
 
-  async function load() {
+  async function load(force = false) {
     if (!token) return;
-    setCategories(await api.categories(token));
+    setCategories(await loadCategories(() => api.categories(token), force));
   }
 
   useEffect(() => {
@@ -28,7 +29,8 @@ export default function CategoriesPage() {
       await api.createCategory(token, { name, description });
       setName("");
       setDescription("");
-      await load();
+      forgetCategories();
+      await load(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Create failed");
     }
@@ -37,7 +39,8 @@ export default function CategoriesPage() {
   async function remove(id: number) {
     if (!token || !confirm("Delete category?")) return;
     await api.deleteCategory(token, id);
-    await load();
+    forgetCategories();
+    await load(true);
   }
 
   return (

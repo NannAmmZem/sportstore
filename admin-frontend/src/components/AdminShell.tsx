@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
+import { api } from "@/lib/api";
+import { prefetchAdminLists, prefetchAdminRoute } from "@/lib/admin-cache";
 import { useAuth } from "@/lib/auth";
 
 const NAV = [
@@ -168,9 +170,29 @@ export function AdminShell({ children }: { children: ReactNode }) {
     }
   }, [ready, token, user, isLogin, router]);
 
+  useEffect(() => {
+    if (!token) return;
+    prefetchAdminLists(token, {
+      products: () => api.products(token),
+      categories: () => api.categories(token),
+      inventory: () => api.inventory(token),
+      media: () => api.media(token),
+    });
+  }, [token]);
+
   function onLogout() {
     logout();
     router.push("/login");
+  }
+
+  function warm(href: string) {
+    if (!token) return;
+    prefetchAdminRoute(href, token, {
+      products: () => api.products(token),
+      categories: () => api.categories(token),
+      inventory: () => api.inventory(token),
+      media: () => api.media(token),
+    });
   }
 
   return (
@@ -201,7 +223,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <p className="va-nav-label">{group.label}</p>
                 <nav>
                   {group.items.map((link) => (
-                    <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      prefetch
+                      className={isActive(pathname, link.href) ? "is-on" : ""}
+                      onMouseEnter={() => warm(link.href)}
+                      onFocus={() => warm(link.href)}
+                    >
                       <Icon name={link.icon} />
                       {link.label}
                     </Link>

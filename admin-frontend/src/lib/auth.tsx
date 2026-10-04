@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from "react";
 import type { AuthResponse } from "./types";
 
 type AuthState = {
@@ -14,40 +14,45 @@ type AuthState = {
 const AuthContext = createContext<AuthState | null>(null);
 const STORAGE_KEY = "vanna_admin_auth";
 
+function readStoredAuth(): AuthResponse | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as AuthResponse;
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
+}
+
+function toUser(auth: AuthResponse) {
+  return {
+    userId: auth.userId,
+    email: auth.email,
+    fullName: auth.fullName,
+    role: auth.role,
+  };
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<Omit<AuthResponse, "token"> | null>(null);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as AuthResponse;
-        setToken(parsed.token);
-        setUser({
-          userId: parsed.userId,
-          email: parsed.email,
-          fullName: parsed.fullName,
-          role: parsed.role,
-        });
-      }
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setReady(true);
+  useLayoutEffect(() => {
+    const parsed = readStoredAuth();
+    if (parsed) {
+      setToken(parsed.token);
+      setUser(toUser(parsed));
     }
+    setReady(true);
   }, []);
 
   const setAuth = useCallback((auth: AuthResponse) => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(auth));
     setToken(auth.token);
-    setUser({
-      userId: auth.userId,
-      email: auth.email,
-      fullName: auth.fullName,
-      role: auth.role,
-    });
+    setUser(toUser(auth));
   }, []);
 
   const logout = useCallback(() => {

@@ -236,7 +236,7 @@ public class AdminHubService {
 
     @Transactional(readOnly = true)
     public List<AdminHubDtos.MediaItem> media() {
-        return productRepository.findAll().stream()
+        return productRepository.findAllWithCategory().stream()
                 .filter(p -> p.getImageUrl() != null && !p.getImageUrl().isBlank())
                 .map(p -> new AdminHubDtos.MediaItem(p.getImageUrl(), p.getName(), p.getSlug()))
                 .toList();

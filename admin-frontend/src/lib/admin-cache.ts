@@ -1,43 +1,127 @@
-import type { Category, Product } from "./types";
+import type { Category, InventoryItem, MediaItem, Product } from "./types";
 
-const PRODUCTS_TTL_MS = 60_000;
-const CATEGORIES_TTL_MS = 5 * 60_000;
+const TTL_MS = 5 * 60_000;
 
-let products: Product[] | null = null;
-let productsAt = 0;
-let productsInflight: Promise<Product[]> | null = null;
+type Bucket<T> = {
+  data: T | null;
+  at: number;
+  inflight: Promise<T> | null;
+};
 
-let categories: Category[] | null = null;
-let categoriesAt = 0;
-let categoriesInflight: Promise<Category[]> | null = null;
+function emptyBucket<T>(): Bucket<T> {
+  return { data: null, at: 0, inflight: null };
+}
 
-export function peekProducts() {
-  if (products && Date.now() - productsAt < PRODUCTS_TTL_MS) return products;
+function readSession<T>(key: string): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at: number; data: T };
+    if (Date.now() - parsed.at > TTL_MS) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeSession<T>(key: string, data: T) {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
+  } catch {
+    /* quota */
+  }
+}
+
+function clearSession(key: string) {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.removeItem(key);
+  } catch {
+    /* ignore */
+  }
+}
+
+function peekBucket<T>(bucket: Bucket<T>, key: string): T | null {
+  if (bucket.data && Date.now() - bucket.at < TTL_MS) return bucket.data;
+  const stored = readSession<T>(key);
+  if (stored) {
+    bucket.data = stored;
+    bucket.at = Date.now();
+    return stored;
+  }
   return null;
 }
 
-export function rememberProducts(list: Product[]) {
-  products = list;
-  productsAt = Date.now();
+function rememberBucket<T>(bucket: Bucket<T>, key: string, data: T) {
+  bucket.data = data;
+  bucket.at = Date.now();
+  writeSession(key, data);
 }
 
-export function forgetProducts() {
-  products = null;
-  productsAt = 0;
-  productById.clear();
+function forgetBucket<T>(bucket: Bucket<T>, key: string) {
+  bucket.data = null;
+  bucket.at = 0;
+  bucket.inflight = null;
+  clearSession(key);
 }
+
+function loadBucket<T>(bucket: Bucket<T>, key: string, fetcher: () => Promise<T>, force = false) {
+  const cached = peekBucket(bucket, key);
+  if (!force && cached) {
+    if (!bucket.inflight) {
+      bucket.inflight = fetcher()
+        .then((data) => {
+          rememberBucket(bucket, key, data);
+          return data;
+        })
+        .catch(() => cached)
+        .finally(() => {
+          bucket.inflight = null;
+        });
+    }
+    return Promise.resolve(cached);
+  }
+  if (!force && bucket.inflight) return bucket.inflight;
+  bucket.inflight = fetcher()
+    .then((data) => {
+      rememberBucket(bucket, key, data);
+      return data;
+    })
+    .finally(() => {
+      bucket.inflight = null;
+    });
+  return bucket.inflight;
+}
+
+const productsBucket = emptyBucket<Product[]>();
+const categoriesBucket = emptyBucket<Category[]>();
+const inventoryBucket = emptyBucket<InventoryItem[]>();
+const mediaBucket = emptyBucket<MediaItem[]>();
 
 const productById = new Map<number, Product>();
 const productInflight = new Map<number, Promise<Product>>();
 
+export function peekProducts() {
+  return peekBucket(productsBucket, "vanna_admin_products");
+}
+export function loadProducts(fetcher: () => Promise<Product[]>, force = false) {
+  return loadBucket(productsBucket, "vanna_admin_products", fetcher, force);
+}
+export function forgetProducts() {
+  forgetBucket(productsBucket, "vanna_admin_products");
+  productById.clear();
+  forgetBucket(inventoryBucket, "vanna_admin_inventory");
+  forgetBucket(mediaBucket, "vanna_admin_media");
+}
+
 export function peekProduct(id: number) {
   return productById.get(id) ?? null;
 }
-
 export function rememberProduct(product: Product) {
   productById.set(product.id, product);
 }
-
 export function loadProduct(id: number, fetcher: () => Promise<Product>) {
   const cached = productById.get(id);
   if (cached) return Promise.resolve(cached);
@@ -55,41 +139,59 @@ export function loadProduct(id: number, fetcher: () => Promise<Product>) {
   return request;
 }
 
-export function loadProducts(fetcher: () => Promise<Product[]>, force = false) {
-  const cached = peekProducts();
-  if (!force && cached) {
-    void (productsInflight || fetcher().then(rememberProducts).catch(() => undefined));
-    return Promise.resolve(cached);
-  }
-  if (!force && productsInflight) return productsInflight;
-  productsInflight = fetcher()
-    .then((list) => {
-      rememberProducts(list);
-      return list;
-    })
-    .finally(() => {
-      productsInflight = null;
-    });
-  return productsInflight;
-}
-
 export function peekCategories() {
-  if (categories && Date.now() - categoriesAt < CATEGORIES_TTL_MS) return categories;
-  return null;
+  return peekBucket(categoriesBucket, "vanna_admin_categories");
+}
+export function loadCategories(fetcher: () => Promise<Category[]>, force = false) {
+  return loadBucket(categoriesBucket, "vanna_admin_categories", fetcher, force);
+}
+export function forgetCategories() {
+  forgetBucket(categoriesBucket, "vanna_admin_categories");
 }
 
-export function loadCategories(fetcher: () => Promise<Category[]>) {
-  const cached = peekCategories();
-  if (cached) return Promise.resolve(cached);
-  if (categoriesInflight) return categoriesInflight;
-  categoriesInflight = fetcher()
-    .then((list) => {
-      categories = list;
-      categoriesAt = Date.now();
-      return list;
-    })
-    .finally(() => {
-      categoriesInflight = null;
-    });
-  return categoriesInflight;
+export function peekInventory() {
+  return peekBucket(inventoryBucket, "vanna_admin_inventory");
+}
+export function loadInventory(fetcher: () => Promise<InventoryItem[]>, force = false) {
+  return loadBucket(inventoryBucket, "vanna_admin_inventory", fetcher, force);
+}
+export function rememberInventory(list: InventoryItem[]) {
+  rememberBucket(inventoryBucket, "vanna_admin_inventory", list);
+}
+
+export function peekMedia() {
+  return peekBucket(mediaBucket, "vanna_admin_media");
+}
+export function loadMedia(fetcher: () => Promise<MediaItem[]>, force = false) {
+  return loadBucket(mediaBucket, "vanna_admin_media", fetcher, force);
+}
+
+export function prefetchAdminLists(token: string, fetchers: {
+  products: () => Promise<Product[]>;
+  categories: () => Promise<Category[]>;
+  inventory: () => Promise<InventoryItem[]>;
+  media: () => Promise<MediaItem[]>;
+}) {
+  void loadProducts(fetchers.products);
+  void loadCategories(fetchers.categories);
+  window.setTimeout(() => {
+    void loadInventory(fetchers.inventory);
+    void loadMedia(fetchers.media);
+  }, 250);
+}
+
+export function prefetchAdminRoute(
+  href: string,
+  token: string,
+  fetchers: {
+    products: () => Promise<Product[]>;
+    categories: () => Promise<Category[]>;
+    inventory: () => Promise<InventoryItem[]>;
+    media: () => Promise<MediaItem[]>;
+  },
+) {
+  if (href === "/products") void loadProducts(fetchers.products);
+  if (href === "/categories") void loadCategories(fetchers.categories);
+  if (href === "/inventory") void loadInventory(fetchers.inventory);
+  if (href === "/media") void loadMedia(fetchers.media);
 }
