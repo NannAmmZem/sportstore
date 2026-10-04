@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import type { Product } from "@/lib/types";
 import { isWishlisted, toggleWishlist } from "@/lib/wishlist";
 import { displayProductName, productSubtitle } from "@/lib/plp";
+import { productImageSrc } from "@/lib/images";
 
 const CLOTHING_SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"];
 const SHOE_SIZES = ["6", "7", "8", "9", "10", "11", "12", "13"];
@@ -172,7 +173,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
             }}
             aria-label={value}
           >
-            <img src={product.imageUrl} alt={value} />
+            <img src={productImageSrc(product.imageUrl, 120)} alt={value} />
           </button>
         ))}
       </div>

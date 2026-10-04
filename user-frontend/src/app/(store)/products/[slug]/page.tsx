@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { api } from "@/lib/api";
 import type { Product } from "@/lib/types";
 import { displayProductName } from "@/lib/plp";
+import { productImageSrc } from "@/lib/images";
 import { HomeRail } from "@/components/home/HomeRail";
 import { ProductBuyBox } from "@/components/product/ProductBuyBox";
 import { RecentlyViewed } from "@/components/product/RecentlyViewed";
@@ -36,11 +38,13 @@ function mixLook(hero: Product, pool: Product[], offset: number): Product[] {
   return picked;
 }
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
+
+const getProduct = cache((slug: string) => api.product(slug));
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   try {
-    const product = await api.product((await params).slug);
+    const product = await getProduct((await params).slug);
     const title = displayProductName(product.name);
     const description =
       product.description?.trim() ||
@@ -74,13 +78,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
   let product: Product;
+  let extras: Product[] = [];
   try {
-    product = await api.product(slug);
+    [product, extras] = await Promise.all([
+      getProduct(slug),
+      api.featured().catch(() => [] as Product[]),
+    ]);
   } catch {
     notFound();
   }
-
-  const extras = await api.featured().catch(() => [] as Product[]);
   const others = extras.filter((item) => item.id !== product.id);
   const alsoLike = others.filter((item) => item.categorySlug === product.categorySlug).slice(0, 12);
   const together = others
@@ -110,9 +116,11 @@ export default async function ProductPage({ params }: { params: Params }) {
             {galleryCrops.map((crop, index) => (
               <img
                 key={crop}
-                src={product.imageUrl}
+                src={productImageSrc(product.imageUrl, index < 2 ? 900 : 640)}
                 alt={`${title} ${index + 1}`}
                 className={`pdp-shot pdp-shot-${crop}`}
+                fetchPriority={index === 0 ? "high" : "low"}
+                loading={index < 2 ? "eager" : "lazy"}
               />
             ))}
           </div>
@@ -125,11 +133,16 @@ export default async function ProductPage({ params }: { params: Params }) {
           <h2>How to wear it</h2>
           <div className="pdp-looks">
             {looks.map((group, index) => (
-              <Link key={index} href={`/products/${group[0].slug}`} className="pdp-look">
+              <Link key={index} href={`/products/${group[0].slug}`} prefetch className="pdp-look">
                 {index === 0 ? <span className="pdp-look-tag">Shop the look</span> : null}
                 <div className="pdp-look-media">
                   {group.map((item) => (
-                    <img key={item.id} src={item.imageUrl} alt={item.name} />
+                    <img
+                      key={item.id}
+                      src={productImageSrc(item.imageUrl, 400)}
+                      alt={item.name}
+                      loading="lazy"
+                    />
                   ))}
                 </div>
                 <span className="pdp-look-btn">Shop the look</span>

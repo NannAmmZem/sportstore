@@ -5,9 +5,8 @@ import { useEffect, useState } from "react";
 import type { Product } from "@/lib/types";
 import { isWishlisted, toggleWishlist } from "@/lib/wishlist";
 import { displayProductName, productSubtitle } from "@/lib/plp";
+import { PRODUCT_FALLBACK, productImageSrc } from "@/lib/images";
 import "./plp.css";
-
-const FALLBACK = "/products/vanna-shoes-0001.jpg";
 
 export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const [saved, setSaved] = useState(false);
@@ -34,13 +33,14 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           <path d="M12 20.5S4.5 15.2 2.8 11.2C1.5 8.2 3.2 5 6.6 5c1.7 0 3 1 3.8 2.1C11.2 6 12.5 5 14.2 5c3.4 0 5.1 3.2 3.8 6.2C16.3 15.2 12 20.5 12 20.5z" />
         </svg>
       </button>
-      <Link href={`/products/${product.slug}`}>
+      <Link href={`/products/${product.slug}`} prefetch>
         <div className="vanna-card-media">
           <img
-            src={product.imageUrl || FALLBACK}
+            src={productImageSrc(product.imageUrl, 560) || PRODUCT_FALLBACK}
             alt={name}
+            loading="lazy"
             onError={(event) => {
-              event.currentTarget.src = FALLBACK;
+              event.currentTarget.src = PRODUCT_FALLBACK;
             }}
           />
         </div>

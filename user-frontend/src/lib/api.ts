@@ -6,6 +6,8 @@ type RequestOptions = {
   method?: string;
   body?: unknown;
   token?: string | null;
+  /** Seconds to cache public GET responses. Auth/mutations stay uncached. */
+  revalidate?: number;
 };
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
@@ -16,11 +18,15 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     headers.Authorization = `Bearer ${options.token}`;
   }
 
+  const method = options.method || "GET";
+  const isPublicGet = method === "GET" && !options.token;
   const res = await fetch(`${API_URL}${path}`, {
-    method: options.method || "GET",
+    method,
     headers,
     body: options.body ? JSON.stringify(options.body) : undefined,
-    cache: "no-store",
+    ...(isPublicGet
+      ? { next: { revalidate: options.revalidate ?? 120 } }
+      : { cache: "no-store" as const }),
   });
 
   if (!res.ok) {
