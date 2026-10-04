@@ -6,11 +6,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import type { Category, Product } from "@/lib/types";
 
-type Props = {
-  product?: Product;
-};
-
-export function ProductForm({ product }: Props) {
+export function ProductForm({ product }: { product?: Product }) {
   const { token } = useAuth();
   const router = useRouter();
   const [categories, setCategories] = useState<Category[]>([]);
@@ -41,8 +37,8 @@ export function ProductForm({ product }: Props) {
     });
   }, [token]);
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
     if (!token) return;
     setLoading(true);
     setError("");
@@ -83,76 +79,76 @@ export function ProductForm({ product }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-2xl space-y-4">
-      {(
-        [
-          ["name", "Name"],
-          ["slug", "Slug (optional)"],
-          ["description", "Description"],
-          ["price", "Price"],
-          ["imageUrl", "Image URL"],
-        ] as const
-      ).map(([key, label]) => (
-        <input
-          key={key}
-          className="w-full rounded-xl border border-admin-line bg-admin-bg px-4 py-3 outline-none focus:border-admin-accent"
-          placeholder={label}
-          value={form[key]}
-          onChange={(e) => setForm((prev) => ({ ...prev, [key]: e.target.value }))}
-          required={key !== "slug"}
+    <form onSubmit={onSubmit} style={{ maxWidth: 640 }}>
+      <label className="va-field">
+        <span>
+          Name <em>*</em>
+        </span>
+        <input className="va-input" value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} required />
+      </label>
+      <label className="va-field">
+        <span>Slug</span>
+        <input className="va-input" value={form.slug} onChange={(e) => setForm((p) => ({ ...p, slug: e.target.value }))} />
+      </label>
+      <label className="va-field">
+        <span>
+          Description <em>*</em>
+        </span>
+        <textarea className="va-area" value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))} required />
+      </label>
+      <label className="va-field">
+        <span>
+          Price <em>*</em>
+        </span>
+        <input className="va-input" value={form.price} onChange={(e) => setForm((p) => ({ ...p, price: e.target.value }))} required />
+      </label>
+      <label className="va-field">
+        <span>
+          Image URL <em>*</em>
+        </span>
+        <input className="va-input" value={form.imageUrl} onChange={(e) => setForm((p) => ({ ...p, imageUrl: e.target.value }))} required />
+      </label>
+      <label className="va-field">
+        <span>Gender</span>
+        <select className="va-select" value={form.gender} onChange={(e) => setForm((p) => ({ ...p, gender: e.target.value }))}>
+          {["MEN", "WOMEN", "KIDS", "UNISEX"].map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="va-field">
+        <span>
+          Category <em>*</em>
+        </span>
+        <select className="va-select" value={form.categoryId} onChange={(e) => setForm((p) => ({ ...p, categoryId: e.target.value }))} required>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="va-field">
+        <span>Variants</span>
+        <textarea
+          className="va-area"
+          placeholder="size,color,stock (one per line)"
+          value={form.variantsText}
+          onChange={(e) => setForm((p) => ({ ...p, variantsText: e.target.value }))}
         />
-      ))}
-      <select
-        className="w-full rounded-xl border border-admin-line bg-admin-bg px-4 py-3"
-        value={form.gender}
-        onChange={(e) => setForm((prev) => ({ ...prev, gender: e.target.value }))}
-      >
-        {["MEN", "WOMEN", "KIDS", "UNISEX"].map((g) => (
-          <option key={g} value={g}>
-            {g}
-          </option>
-        ))}
-      </select>
-      <select
-        className="w-full rounded-xl border border-admin-line bg-admin-bg px-4 py-3"
-        value={form.categoryId}
-        onChange={(e) => setForm((prev) => ({ ...prev, categoryId: e.target.value }))}
-        required
-      >
-        {categories.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
-          </option>
-        ))}
-      </select>
-      <textarea
-        className="min-h-28 w-full rounded-xl border border-admin-line bg-admin-bg px-4 py-3 outline-none focus:border-admin-accent"
-        placeholder="Variants: size,color,stock (one per line)"
-        value={form.variantsText}
-        onChange={(e) => setForm((prev) => ({ ...prev, variantsText: e.target.value }))}
-      />
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={form.featured}
-          onChange={(e) => setForm((prev) => ({ ...prev, featured: e.target.checked }))}
-        />
+      </label>
+      <label className="va-check">
+        <input type="checkbox" checked={form.featured} onChange={(e) => setForm((p) => ({ ...p, featured: e.target.checked }))} />
         Featured
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={form.active}
-          onChange={(e) => setForm((prev) => ({ ...prev, active: e.target.checked }))}
-        />
+      <label className="va-check">
+        <input type="checkbox" checked={form.active} onChange={(e) => setForm((p) => ({ ...p, active: e.target.checked }))} />
         Active
       </label>
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <button
-        type="submit"
-        disabled={loading}
-        className="rounded-full bg-admin-accent px-6 py-3 font-semibold text-black disabled:opacity-50"
-      >
+      {error ? <p className="va-error">{error}</p> : null}
+      <button type="submit" className="va-btn" disabled={loading} style={{ marginTop: 12 }}>
         {loading ? "Saving..." : "Save product"}
       </button>
     </form>

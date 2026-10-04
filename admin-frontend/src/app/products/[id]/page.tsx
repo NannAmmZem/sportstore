@@ -25,12 +25,13 @@ export default function EditProductPage() {
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load product"));
   }, [token, params.id]);
 
-  if (error) return <p className="text-red-400">{error}</p>;
-  if (!product) return <p className="text-admin-mute">Loading...</p>;
+  if (error) return <p className="va-error">{error}</p>;
+  if (!product) return <p className="va-muted">Loading...</p>;
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Edit product</h1>
+    <div>
+      <h1 className="va-title">Edit product</h1>
+      <p className="va-sub">{product.name}</p>
       <ProductForm product={product} />
     </div>
   );

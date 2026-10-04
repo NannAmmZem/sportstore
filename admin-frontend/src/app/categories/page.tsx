@@ -21,8 +21,8 @@ export default function CategoriesPage() {
     load().catch((err) => setError(err instanceof Error ? err.message : "Failed to load"));
   }, [token]);
 
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
     if (!token) return;
     try {
       await api.createCategory(token, { name, description });
@@ -41,43 +41,40 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Categories</h1>
-      {error && <p className="text-red-400">{error}</p>}
-      <form onSubmit={onSubmit} className="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
-        <input
-          className="rounded-xl border border-admin-line bg-admin-bg px-4 py-3"
-          placeholder="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-        <input
-          className="rounded-xl border border-admin-line bg-admin-bg px-4 py-3"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <button type="submit" className="rounded-full bg-admin-accent px-5 py-3 font-semibold text-black">
+    <div>
+      <h1 className="va-title">Categories</h1>
+      <p className="va-sub">Group products in the shop</p>
+      {error ? <p className="va-error">{error}</p> : null}
+      <form onSubmit={onSubmit} className="va-form-row">
+        <label className="va-field">
+          <span>
+            Name <em>*</em>
+          </span>
+          <input className="va-input" value={name} onChange={(e) => setName(e.target.value)} required />
+        </label>
+        <label className="va-field">
+          <span>Description</span>
+          <input className="va-input" value={description} onChange={(e) => setDescription(e.target.value)} />
+        </label>
+        <button type="submit" className="va-btn">
           Add
         </button>
       </form>
-      <ul className="space-y-3">
+      <div className="va-list">
         {categories.map((category) => (
-          <li
-            key={category.id}
-            className="flex items-center justify-between rounded-xl border border-admin-line bg-admin-bg px-4 py-3"
-          >
+          <article key={category.id} className="va-item">
             <div>
-              <p className="font-semibold">{category.name}</p>
-              <p className="text-sm text-admin-mute">/{category.slug}</p>
+              <p style={{ margin: 0, fontWeight: 700 }}>{category.name}</p>
+              <p className="va-muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
+                /{category.slug}
+              </p>
             </div>
-            <button type="button" onClick={() => remove(category.id)} className="text-sm text-red-400">
+            <button type="button" className="va-btn va-btn-danger" onClick={() => remove(category.id)}>
               Delete
             </button>
-          </li>
+          </article>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

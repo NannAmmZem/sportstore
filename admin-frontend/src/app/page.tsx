@@ -29,14 +29,15 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Dashboard</h1>
-      {error && <p className="text-red-400">{error}</p>}
-      <div className="grid gap-4 sm:grid-cols-3">
+    <div>
+      <h1 className="va-title">Dashboard</h1>
+      <p className="va-sub">Catalog overview</p>
+      {error ? <p className="va-error">{error}</p> : null}
+      <div className="va-stats">
         {cards.map((card) => (
-          <div key={card.label} className="rounded-2xl border border-admin-line bg-admin-bg p-5">
-            <p className="text-sm uppercase tracking-[0.18em] text-admin-mute">{card.label}</p>
-            <p className="mt-3 text-4xl font-bold text-admin-accent">{card.value}</p>
+          <div key={card.label} className="va-stat">
+            <span>{card.label}</span>
+            <strong>{card.value}</strong>
           </div>
         ))}
       </div>

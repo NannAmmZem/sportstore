@@ -2,17 +2,57 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
 
-const links = [
-  { href: "/", label: "Dashboard" },
-  { href: "/products", label: "Products" },
-  { href: "/categories", label: "Categories" },
-  { href: "/orders", label: "Orders" },
+const LINKS = [
+  { href: "/", label: "Dashboard", icon: "grid" },
+  { href: "/products", label: "Products", icon: "box" },
+  { href: "/categories", label: "Categories", icon: "tag" },
+  { href: "/orders", label: "Orders", icon: "list" },
 ];
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+function Icon({ name }: { name: string }) {
+  const common = { width: 20, height: 20, fill: "none", stroke: "currentColor", strokeWidth: 1.6 } as const;
+  if (name === "grid") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <rect x="4" y="4" width="7" height="7" />
+        <rect x="13" y="4" width="7" height="7" />
+        <rect x="4" y="13" width="7" height="7" />
+        <rect x="13" y="13" width="7" height="7" />
+      </svg>
+    );
+  }
+  if (name === "box") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M3 8l9-5 9 5v11l-9 5-9-5V8z" />
+        <path d="M12 12v9M3 8l9 4 9-4" />
+      </svg>
+    );
+  }
+  if (name === "tag") {
+    return (
+      <svg viewBox="0 0 24 24" {...common}>
+        <path d="M3 12l9-9h7v7l-9 9-7-7z" />
+        <circle cx="16.5" cy="7.5" r="1.2" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" {...common}>
+      <path d="M8 7h13M8 12h13M8 17h13M4 7h.01M4 12h.01M4 17h.01" />
+    </svg>
+  );
+}
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { token, user, ready, logout } = useAuth();
@@ -25,44 +65,66 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
   }, [ready, token, user, isLogin, router]);
 
-  if (isLogin) return <>{children}</>;
-  if (!ready || !token || user?.role !== "ROLE_ADMIN") {
-    return <p className="p-8 text-admin-mute">Checking admin session...</p>;
+  function onLogout() {
+    logout();
+    router.push("/login");
   }
 
   return (
-    <div className="mx-auto grid min-h-screen max-w-7xl gap-6 px-4 py-6 md:grid-cols-[220px_1fr] md:px-6">
-      <aside className="rounded-2xl border border-admin-line bg-admin-panel p-5">
-        <p className="text-2xl font-bold tracking-tight">VANNA</p>
-        <p className="mt-1 text-xs uppercase tracking-[0.2em] text-admin-mute">Admin</p>
-        <nav className="mt-8 space-y-2">
-          {links.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`block rounded-xl px-3 py-2 text-sm ${
-                  active ? "bg-admin-accent text-black font-semibold" : "text-admin-text hover:bg-white/5"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-        <button
-          type="button"
-          onClick={() => {
-            logout();
-            router.push("/login");
-          }}
-          className="mt-8 text-sm text-admin-mute hover:text-white"
-        >
-          Logout
-        </button>
-      </aside>
-      <section className="rounded-2xl border border-admin-line bg-admin-panel p-6">{children}</section>
+    <div className="flex min-h-screen flex-col">
+      <header className="va-top">
+        <Link href={isLogin ? "/login" : "/"} className="va-logo">
+          VANNA
+        </Link>
+        {!isLogin && token ? (
+          <>
+            <nav className="va-top-nav">
+              {LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="va-top-tools">
+              <span>{user?.email}</span>
+              <button type="button" onClick={onLogout}>
+                Logout
+              </button>
+            </div>
+          </>
+        ) : null}
+      </header>
+
+      {isLogin ? (
+        <main className="flex flex-1">{children}</main>
+      ) : !ready || !token || user?.role !== "ROLE_ADMIN" ? (
+        <p className="va-loading">Loading...</p>
+      ) : (
+        <div className="va-layout flex-1">
+          <aside className="va-side">
+            <nav>
+              {LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className={isActive(pathname, link.href) ? "is-on" : ""}>
+                  <Icon name={link.icon} />
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="va-side-foot">
+              <p>Signed in</p>
+              <span>{user.email}</span>
+              <button type="button" className="va-btn va-btn-ghost" style={{ marginTop: 16 }} onClick={onLogout}>
+                Logout
+              </button>
+            </div>
+          </aside>
+          <main className="va-main">{children}</main>
+        </div>
+      )}
+
+      <footer className="va-foot">
+        <div className="va-foot-inner" />
+      </footer>
     </div>
   );
 }

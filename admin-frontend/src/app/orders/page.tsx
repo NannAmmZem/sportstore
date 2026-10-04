@@ -28,26 +28,23 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Orders</h1>
-      {error && <p className="text-red-400">{error}</p>}
-      <div className="space-y-4">
+    <div>
+      <h1 className="va-title">Orders</h1>
+      <p className="va-sub">{orders.length ? `${orders.length} orders` : "No orders yet"}</p>
+      {error ? <p className="va-error">{error}</p> : null}
+      <div className="va-list">
         {orders.map((order) => (
-          <div key={order.id} className="rounded-xl border border-admin-line bg-admin-bg p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <article key={order.id} className="va-item" style={{ alignItems: "flex-start", display: "block" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>
               <div>
-                <p className="font-semibold">
+                <p style={{ margin: 0, fontWeight: 700 }}>
                   #{order.id} · {order.customerEmail}
                 </p>
-                <p className="text-sm text-admin-mute">
+                <p className="va-muted" style={{ margin: "4px 0 0", fontSize: 13 }}>
                   {new Date(order.createdAt).toLocaleString()} · ${Number(order.totalAmount).toFixed(2)}
                 </p>
               </div>
-              <select
-                className="rounded-lg border border-admin-line bg-admin-panel px-3 py-2 text-sm"
-                value={order.status}
-                onChange={(e) => updateStatus(order.id, e.target.value)}
-              >
+              <select className="va-select" style={{ width: 180 }} value={order.status} onChange={(e) => updateStatus(order.id, e.target.value)}>
                 {STATUSES.map((status) => (
                   <option key={status} value={status}>
                     {status}
@@ -55,14 +52,14 @@ export default function OrdersPage() {
                 ))}
               </select>
             </div>
-            <ul className="mt-3 space-y-1 text-sm text-admin-mute">
+            <ul className="va-muted" style={{ margin: "12px 0 0", paddingLeft: 18, fontSize: 14 }}>
               {order.items.map((item) => (
                 <li key={item.id}>
                   {item.quantity}× {item.productName} ({item.size}/{item.color})
                 </li>
               ))}
             </ul>
-          </div>
+          </article>
         ))}
       </div>
     </div>

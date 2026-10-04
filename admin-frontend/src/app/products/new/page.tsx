@@ -2,8 +2,9 @@ import { ProductForm } from "../ProductForm";
 
 export default function NewProductPage() {
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">New product</h1>
+    <div>
+      <h1 className="va-title">New product</h1>
+      <p className="va-sub">Add a style to the catalog</p>
       <ProductForm />
     </div>
   );

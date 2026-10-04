@@ -9,17 +9,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        admin: {
-          bg: "#0f141b",
-          panel: "#171e28",
-          line: "#2a3442",
-          text: "#eef2f6",
-          mute: "#9aa7b5",
-          accent: "#c8f135",
+        vanna: {
+          black: "#191919",
+          mute: "#6b7280",
+          line: "#e5e5e5",
         },
       },
       fontFamily: {
-        sans: ["var(--font-admin)", "sans-serif"],
+        sans: ["var(--font-body)", "sans-serif"],
       },
     },
   },
