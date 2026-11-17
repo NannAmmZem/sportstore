@@ -1,8 +1,8 @@
-# VANNA Console
+# SportStore Console
 
-Operations console for VANNA merchandising and order management. Staff sign in with an administrator account and manage the catalog that the shop reads from the commerce API.
+Operations console for SportStore merchandising and order management. Staff sign in with an administrator account and manage the catalog that the shop reads from the commerce API.
 
-Part of the [VANNA](../README.md) platform.
+Part of the [SportStore](../README.md) platform.
 
 ## Capabilities
 
@@ -14,7 +14,7 @@ Part of the [VANNA](../README.md) platform.
 ## Requirements
 
 - Node.js 20 or later
-- VANNA API running at `http://localhost:8080` (see the [platform README](../README.md))
+- SportStore API running at `http://localhost:8080` (see the [platform README](../README.md))
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Seeded on first API start. Local development only.
 
 | Field | Value |
 | --- | --- |
-| Email | `admin@vanna.com` |
+| Email | `admin@sportstore.com` |
 | Password | `Admin123!` |
 
 ## Scripts

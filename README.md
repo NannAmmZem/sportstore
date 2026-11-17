@@ -1,6 +1,6 @@
-# VANNA
+# SportStore
 
-Sportswear commerce platform for shoes, clothing, and accessories. VANNA is a full-stack storefront with a customer shop, an operations console, and a REST API backed by PostgreSQL.
+Sportswear commerce platform for shoes, clothing, and accessories. SportStore is a full-stack storefront with a customer shop, an operations console, and a REST API backed by PostgreSQL.
 
 [![Shop](https://img.shields.io/badge/shop-Next.js%2015-111111?style=flat-square&logo=nextdotjs&logoColor=white)](user-frontend)
 [![Admin](https://img.shields.io/badge/admin-Next.js%2015-111111?style=flat-square&logo=nextdotjs&logoColor=white)](admin-frontend)
@@ -48,10 +48,10 @@ docker compose up -d
 
 | Setting | Value |
 | --- | --- |
-| Database | `vanna` |
-| User | `vanna` |
-| Password | `vanna` |
-| JDBC | `jdbc:postgresql://localhost:5433/vanna` |
+| Database | `sportstore` |
+| User | `sportstore` |
+| Password | `sportstore` |
+| JDBC | `jdbc:postgresql://localhost:5433/sportstore` |
 
 Start the API:
 
@@ -95,7 +95,7 @@ The API seeds an administrator on first start. These credentials are for local d
 
 | Field | Value |
 | --- | --- |
-| Email | `admin@vanna.com` |
+| Email | `admin@sportstore.com` |
 | Password | `Admin123!` |
 
 ## API
@@ -111,7 +111,7 @@ The API seeds an administrator on first start. These credentials are for local d
 ## Repository
 
 ```text
-vanna/
+sportstore/
 ├── user-frontend/     Customer shop
 ├── admin-frontend/    Operations console
 ├── backend/           Commerce API
@@ -123,8 +123,8 @@ vanna/
 
 | App | Host |
 | --- | --- |
-| Shop | [vanna-cambodia.vercel.app](https://vanna-cambodia.vercel.app/) |
-| Admin | [vanna-cambodiaadmin.vercel.app](https://vanna-cambodiaadmin.vercel.app/login) |
+| Shop | [sportstore-shop.vercel.app](https://sportstore-shop.vercel.app/) |
+| Admin | [sportstore-admin.vercel.app](https://sportstore-admin.vercel.app/login) |
 | API | Railway (Docker) — see [`backend/README.md`](backend/README.md) |
 | Database | Neon PostgreSQL |
 
@@ -136,4 +136,4 @@ Checkout records a paid order for demonstration. A payment provider is not conne
 
 ## License
 
-Proprietary. © VANNA. All rights reserved.
+Proprietary. © SportStore. All rights reserved.

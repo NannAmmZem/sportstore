@@ -2,13 +2,13 @@ package com.vanna.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "vanna.bakong")
+@ConfigurationProperties(prefix = "sportstore.bakong")
 public class BakongProperties {
 
     private String baseUrl = "https://api-bakong.nbc.gov.kh";
     private String token = "";
     private String receiveAccount = "";
-    private String merchantName = "VANNA Store";
+    private String merchantName = "SportStore";
     private String merchantCity = "Phnom Penh";
     private String currency = "KHR";
     private int expiresIn = 300;

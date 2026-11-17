@@ -3,11 +3,11 @@ server:
 
 spring:
   application:
-    name: vanna-backend
+    name: sportstore-backend
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/vanna}
-    username: ${SPRING_DATASOURCE_USERNAME:vanna}
-    password: ${SPRING_DATASOURCE_PASSWORD:vanna}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/sportstore}
+    username: ${SPRING_DATASOURCE_USERNAME:sportstore}
+    password: ${SPRING_DATASOURCE_PASSWORD:sportstore}
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,17 +15,17 @@ spring:
     properties:
       hibernate:
         format_sql: true
-vanna:
+sportstore:
   jwt:
-    secret: ${VANNA_JWT_SECRET:vanna-dev-secret-key-change-me-in-production-32chars-min}
-    expiration-ms: ${VANNA_JWT_EXPIRATION_MS:86400000}
+    secret: ${SPORTSTORE_JWT_SECRET:sportstore-dev-secret-key-change-me-in-production-32chars-min}
+    expiration-ms: ${SPORTSTORE_JWT_EXPIRATION_MS:86400000}
   cors:
-    allowed-origins: ${VANNA_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
+    allowed-origins: ${SPORTSTORE_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:3001}
   bakong:
     base-url: ${BAKONG_BASE_URL:https://api-bakong.nbc.gov.kh}
     token: ${BAKONG_TOKEN:}
     receive-account: ${BAKONG_RECEIVE_ACCOUNT:}
-    merchant-name: ${BAKONG_MERCHANT_NAME:VANNA Store}
+    merchant-name: ${BAKONG_MERCHANT_NAME:SportStore}
     merchant-city: ${BAKONG_MERCHANT_CITY:Phnom Penh}
     currency: ${BAKONG_CURRENCY:KHR}
     expires-in: ${BAKONG_EXPIRES_IN:300}
@@ -40,8 +40,8 @@ vanna:
     api-key: ${ABA_PAYWAY_API_KEY:}
     currency: ${ABA_PAYWAY_CURRENCY:USD}
     payment-option: ${ABA_PAYWAY_PAYMENT_OPTION:}
-    shop-url: ${VANNA_SHOP_URL:http://localhost:3000}
-    api-public-url: ${VANNA_API_PUBLIC_URL:http://localhost:8080}
+    shop-url: ${SPORTSTORE_SHOP_URL:http://localhost:3000}
+    api-public-url: ${SPORTSTORE_API_PUBLIC_URL:http://localhost:8080}
     lifetime-minutes: ${ABA_PAYWAY_LIFETIME_MINUTES:30}
 
 logging:

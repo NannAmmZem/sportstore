@@ -47,17 +47,17 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        if (!userRepository.existsByEmailIgnoreCase("admin@vanna.com")) {
+        if (!userRepository.existsByEmailIgnoreCase("admin@sportstore.com")) {
             User admin = User.builder()
-                    .email("admin@vanna.com")
+                    .email("admin@sportstore.com")
                     .passwordHash(passwordEncoder.encode("Admin123!"))
-                    .fullName("VANNA Admin")
+                    .fullName("SportStore Admin")
                     .role(Role.ROLE_ADMIN)
                     .build();
             admin.setStaffTitle("Admin");
             userRepository.save(admin);
         } else {
-            userRepository.findByEmailIgnoreCase("admin@vanna.com").ifPresent(admin -> {
+            userRepository.findByEmailIgnoreCase("admin@sportstore.com").ifPresent(admin -> {
                 if (admin.getStaffTitle() == null || admin.getStaffTitle().isBlank()) {
                     admin.setStaffTitle("Admin");
                     userRepository.save(admin);
@@ -152,17 +152,17 @@ public class DataInitializer implements CommandLineRunner {
 
     private void seedOps() {
         if (settingRepository.count() == 0) {
-            settingRepository.save(new StoreSetting("storeName", "VANNA"));
+            settingRepository.save(new StoreSetting("storeName", "SportStore"));
             settingRepository.save(new StoreSetting("currency", "USD"));
             settingRepository.save(new StoreSetting("country", "Cambodia"));
-            settingRepository.save(new StoreSetting("supportEmail", "hello@vanna.com"));
+            settingRepository.save(new StoreSetting("supportEmail", "hello@sportstore.com"));
             settingRepository.save(new StoreSetting("promoBar", "GET FREE SHIPPING ON ORDERS $60+"));
             settingRepository.save(new StoreSetting("shippingNote", "Free shipping on orders $60+. Returns within 30 days."));
             settingRepository.save(new StoreSetting("taxNote", "Prices shown in USD. Duties may apply at delivery."));
         }
         if (promotionRepository.count() == 0) {
             Promotion sale = new Promotion();
-            sale.setCode("VANNA20");
+            sale.setCode("SPORT20");
             sale.setName("Member 20% off");
             sale.setPercentOff(20);
             sale.setMinOrder(new BigDecimal("60"));
@@ -181,7 +181,7 @@ public class DataInitializer implements CommandLineRunner {
         }
         if (contentBlockRepository.count() == 0) {
             saveBlock("PROMO_BAR", "Shipping offer", "GET FREE SHIPPING ON ORDERS $60+", "", "Shop", "/shop");
-            saveBlock("HERO", "Never not moving", "VANNA sport and lifestyle. Built for Cambodia.", "", "Shop now", "/shop");
+            saveBlock("HERO", "Never not moving", "SportStore sport and lifestyle. Built for Cambodia.", "", "Shop now", "/shop");
             saveBlock("TILE_1", "Women", "Shop the women's collection", "", "Shop women", "/women");
             saveBlock("TILE_2", "Men", "Shop the men's collection", "", "Shop men", "/men");
             saveBlock("TILE_3", "Kids", "Shop the kids collection", "", "Shop kids", "/kids");

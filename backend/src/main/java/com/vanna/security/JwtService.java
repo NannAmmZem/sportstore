@@ -18,8 +18,8 @@ public class JwtService {
     private final long expirationMs;
 
     public JwtService(
-            @Value("${vanna.jwt.secret}") String secret,
-            @Value("${vanna.jwt.expiration-ms}") long expirationMs
+            @Value("${sportstore.jwt.secret}") String secret,
+            @Value("${sportstore.jwt.expiration-ms}") long expirationMs
     ) {
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;

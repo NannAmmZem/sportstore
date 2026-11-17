@@ -1,8 +1,8 @@
-# VANNA Shop
+# SportStore Shop
 
-Customer storefront for the VANNA sportswear catalog. The shop covers browsing, product detail, cart, checkout, and account pages, and talks to the VANNA commerce API.
+Customer storefront for the SportStore sportswear catalog. The shop covers browsing, product detail, cart, checkout, and account pages, and talks to the SportStore commerce API.
 
-Part of the [VANNA](../README.md) platform.
+Part of the [SportStore](../README.md) platform.
 
 ## Capabilities
 
@@ -16,7 +16,7 @@ Part of the [VANNA](../README.md) platform.
 ## Requirements
 
 - Node.js 20 or later
-- VANNA API running at `http://localhost:8080` (see the [platform README](../README.md))
+- SportStore API running at `http://localhost:8080` (see the [platform README](../README.md))
 
 ## Run locally
 

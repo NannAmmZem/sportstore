@@ -1,6 +1,6 @@
-# VANNA API
+# SportStore API
 
-Spring Boot commerce API for the VANNA shop and admin console.
+Spring Boot commerce API for the SportStore shop and admin console.
 
 ## Local run
 
@@ -26,14 +26,14 @@ Health: `http://localhost:8080/api/health`
 
 ```bash
 cd backend
-docker build -t vanna-backend .
+docker build -t sportstore-backend .
 docker run --rm -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL="jdbc:postgresql://host.docker.internal:5433/vanna" \
-  -e SPRING_DATASOURCE_USERNAME=vanna \
-  -e SPRING_DATASOURCE_PASSWORD=vanna \
-  -e VANNA_CORS_ALLOWED_ORIGINS="http://localhost:3000,http://localhost:3001" \
-  -e VANNA_JWT_SECRET="replace-with-a-long-random-secret" \
-  vanna-backend
+  -e SPRING_DATASOURCE_URL="jdbc:postgresql://host.docker.internal:5433/sportstore" \
+  -e SPRING_DATASOURCE_USERNAME=sportstore \
+  -e SPRING_DATASOURCE_PASSWORD=sportstore \
+  -e SPORTSTORE_CORS_ALLOWED_ORIGINS="http://localhost:3000,http://localhost:3001" \
+  -e SPORTSTORE_JWT_SECRET="replace-with-a-long-random-secret" \
+  sportstore-backend
 ```
 
 ## Railway deploy
@@ -52,12 +52,12 @@ docker run --rm -p 8080:8080 \
 | `SPRING_DATASOURCE_URL` | `jdbc:postgresql://HOST/neondb?sslmode=require` |
 | `SPRING_DATASOURCE_USERNAME` | Neon database user |
 | `SPRING_DATASOURCE_PASSWORD` | Neon database password |
-| `VANNA_CORS_ALLOWED_ORIGINS` | `https://vanna-cambodia.vercel.app,https://vanna-cambodiaadmin.vercel.app` |
-| `VANNA_JWT_SECRET` | Long random string (32+ characters) |
+| `SPORTSTORE_CORS_ALLOWED_ORIGINS` | `https://sportstore-shop.vercel.app,https://sportstore-admin.vercel.app` |
+| `SPORTSTORE_JWT_SECRET` | Long random string (32+ characters) |
 | `BAKONG_BASE_URL` | `https://api-bakong.nbc.gov.kh` |
 | `BAKONG_TOKEN` | Bakong API JWT |
-| `BAKONG_RECEIVE_ACCOUNT` | e.g. `vanna_khat@bkrt` |
-| `BAKONG_MERCHANT_NAME` | `VANNA Store` |
+| `BAKONG_RECEIVE_ACCOUNT` | e.g. `sportstore_khat@bkrt` |
+| `BAKONG_MERCHANT_NAME` | `SportStore` |
 | `BAKONG_MERCHANT_CITY` | `Phnom Penh` |
 | `BAKONG_CURRENCY` | `KHR` (catalog USD × `BAKONG_USD_TO_KHR`) |
 | `BAKONG_EXPIRES_IN` | QR lifetime seconds (default `300`) |
@@ -69,8 +69,8 @@ docker run --rm -p 8080:8080 \
 | `ABA_PAYWAY_MERCHANT_ID` | PayWay merchant id |
 | `ABA_PAYWAY_API_KEY` | PayWay Public Key (HMAC-SHA512) |
 | `ABA_PAYWAY_CURRENCY` | `USD` or `KHR` |
-| `VANNA_SHOP_URL` | Shop origin for cancel/success URLs |
-| `VANNA_API_PUBLIC_URL` | Public API origin for PayWay callback (HTTPS, domain must be whitelisted) |
+| `SPORTSTORE_SHOP_URL` | Shop origin for cancel/success URLs |
+| `SPORTSTORE_API_PUBLIC_URL` | Public API origin for PayWay callback (HTTPS, domain must be whitelisted) |
 
 Railway injects `PORT` automatically. The app binds to `${PORT:8080}`.
 
@@ -96,5 +96,5 @@ Do not commit database credentials to Git.
 
 Created on first boot when the users table is empty:
 
-- Email: `admin@vanna.com`
+- Email: `admin@sportstore.com`
 - Password: `Admin123!`

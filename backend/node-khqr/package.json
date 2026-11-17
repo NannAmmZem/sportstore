@@ -1,5 +1,5 @@
 {
-  "name": "vanna-khqr",
+  "name": "sportstore-khqr",
   "version": "1.0.0",
   "type": "module",
   "main": "generate.mjs",
@@ -7,7 +7,7 @@
     "test": "node generate.mjs"
   },
   "license": "ISC",
-  "description": "Bakong KHQR generator for VANNA",
+  "description": "Bakong KHQR generator for SportStore",
   "dependencies": {
     "ts-khqr": "^2.2.2"
   }

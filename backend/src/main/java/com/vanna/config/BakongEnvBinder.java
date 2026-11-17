@@ -26,7 +26,7 @@ public class BakongEnvBinder {
         if (isBlank(props.getBaseUrl())) {
             props.setBaseUrl(first(env, "BAKONG_BASE_URL"));
         }
-        if (isBlank(props.getMerchantName()) || "VANNA Store".equals(props.getMerchantName())) {
+        if (isBlank(props.getMerchantName()) || "SportStore".equals(props.getMerchantName())) {
             String name = first(env, "BAKONG_MERCHANT_NAME");
             if (!isBlank(name)) {
                 props.setMerchantName(name);

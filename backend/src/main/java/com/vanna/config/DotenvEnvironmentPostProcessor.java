@@ -33,7 +33,7 @@ public class DotenvEnvironmentPostProcessor implements EnvironmentPostProcessor,
             loadFile(dir.resolve(".env.production"), values);
         }
         if (!values.isEmpty()) {
-            environment.getPropertySources().addLast(new MapPropertySource("vannaDotenv", values));
+            environment.getPropertySources().addLast(new MapPropertySource("sportstoreDotenv", values));
         }
     }
 
