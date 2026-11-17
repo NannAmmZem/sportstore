@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: sportstore-backend
+    name: nann-backend
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/sportstore}
     username: ${SPRING_DATASOURCE_USERNAME:sportstore}
