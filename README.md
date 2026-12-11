@@ -9,26 +9,28 @@ Sportswear commerce platform for shoes, clothing, and accessories. SportStore is
 
 ## Overview
 
-| Surface | Path | Port | Role |
+| Surface | Path | Port/Platform | Role |
 | --- | --- | --- | --- |
 | Customer shop | [`user-frontend`](user-frontend) | 3000 | Catalog, product pages, cart, checkout, account |
 | Operations console | [`admin-frontend`](admin-frontend) | 3001 | Products, categories, and orders |
+| Mobile app | [`mobile-app`](mobile-app) | iOS/Android | Native mobile shopping experience |
 | Commerce API | [`backend`](backend) | 8080 | Authentication, catalog, cart, orders |
 | Database | [`docker-compose.yml`](docker-compose.yml) | 5433 | PostgreSQL 16 |
 
 ## Architecture
 
 ```text
-Browser
-  ├── Shop (Next.js :3000) ──┐
-  └── Admin (Next.js :3001) ─┴── REST API (Spring Boot :8080)
-                                      │
-                                      └── PostgreSQL (:5433)
+Mobile (Flutter)       ┐
+Browser                │
+  ├── Shop (:3000) ────┼── REST API (Spring Boot :8080)
+  └── Admin (:3001) ───┘       │
+                               └── PostgreSQL (:5433)
 ```
 
 ## Stack
 
 - **Shop and admin** — Next.js 15 App Router, React 19, TypeScript, Tailwind CSS
+- **Mobile app** — Flutter 3.14, Dart 3.14, Material Design
 - **API** — Java 21, Spring Boot 4, Spring Security, JWT, Spring Data JPA
 - **Data** — PostgreSQL 16 (Docker)
 
@@ -37,6 +39,7 @@ Browser
 - Node.js 20 or later
 - JDK 21 or later
 - Docker Desktop
+- Flutter 3.14 or later (for mobile app)
 
 ## Local setup
 
@@ -89,6 +92,16 @@ Open [http://localhost:3001](http://localhost:3001).
 
 The frontends call `NEXT_PUBLIC_API_URL`. When it is unset, they use `http://localhost:8080`.
 
+Start the mobile app (optional):
+
+```bash
+cd mobile-app
+flutter pub get
+flutter run
+```
+
+Choose your target device (Android emulator, iOS simulator, or physical device).
+
 ### Development account
 
 The API seeds an administrator on first start. These credentials are for local development only.
@@ -114,6 +127,7 @@ The API seeds an administrator on first start. These credentials are for local d
 sportstore/
 ├── user-frontend/     Customer shop
 ├── admin-frontend/    Operations console
+├── mobile-app/        Flutter mobile app
 ├── backend/           Commerce API
 ├── scripts/           Asset utilities
 └── docker-compose.yml PostgreSQL
