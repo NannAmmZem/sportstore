@@ -17,6 +17,25 @@ Sportswear commerce platform for shoes, clothing, and accessories. SportStore is
 | Commerce API | [`backend`](backend) | 8080 | Authentication, catalog, cart, orders |
 | Database | [`docker-compose.yml`](docker-compose.yml) | 5433 | PostgreSQL 16 |
 
+## Features
+
+### Mobile App Internationalization 🌍
+
+The mobile app supports **3 languages** with seamless switching:
+
+- **English** (🇺🇸 English) - Default international language
+- **Khmer** (🇰🇭 ខ្មែរ) - For Cambodian market
+- **Chinese** (🇨🇳 中文) - For Chinese-speaking users
+
+**Key features:**
+- 120+ translations covering the entire app
+- Instant language switching without restart
+- Persistent language preference (saved locally)
+- Professional localization using Flutter's i18n framework
+- Easy to extend - add new languages in minutes
+
+**For developers:** See [`mobile-app/LOCALIZATION.md`](mobile-app/LOCALIZATION.md) for complete internationalization guide.
+
 ## Architecture
 
 ```text
@@ -30,7 +49,7 @@ Browser                │
 ## Stack
 
 - **Shop and admin** — Next.js 15 App Router, React 19, TypeScript, Tailwind CSS
-- **Mobile app** — Flutter 3.14, Dart 3.14, Material Design
+- **Mobile app** — Flutter 3.14, Dart 3.14, Material Design, Multi-language support (EN/KM/ZH)
 - **API** — Java 21, Spring Boot 4, Spring Security, JWT, Spring Data JPA
 - **Data** — PostgreSQL 16 (Docker)
 
@@ -102,6 +121,12 @@ flutter run
 
 Choose your target device (Android emulator, iOS simulator, or physical device).
 
+**Mobile app features:**
+- 🌍 Multi-language support: English, Khmer (ខ្មែរ), Chinese (中文)
+- 📱 Native shopping experience with cart and authentication
+- 🔄 Instant language switching with persistent preference
+- 📚 See [`mobile-app/LOCALIZATION.md`](mobile-app/LOCALIZATION.md) for i18n documentation
+
 ### Development account
 
 The API seeds an administrator on first start. These credentials are for local development only.
@@ -127,7 +152,7 @@ The API seeds an administrator on first start. These credentials are for local d
 sportstore/
 ├── user-frontend/     Customer shop
 ├── admin-frontend/    Operations console
-├── mobile-app/        Flutter mobile app
+├── mobile-app/        Flutter mobile app (English, Khmer, Chinese)
 ├── backend/           Commerce API
 ├── scripts/           Asset utilities
 └── docker-compose.yml PostgreSQL
