@@ -4,6 +4,7 @@ Flutter mobile application for the SportStore e-commerce platform.
 
 ## Features
 
+- 🌍 **Multi-language Support** - English, Khmer (ខ្មែរ), Chinese (中文)
 - Browse products by category (Women, Men, Kids)
 - View featured products on the homepage
 - Product details with variants (size, color, stock)
@@ -11,6 +12,7 @@ Flutter mobile application for the SportStore e-commerce platform.
 - User authentication (login/register)
 - Product search and filtering
 - Responsive design for all screen sizes
+- Dynamic language switching
 
 ## Requirements
 
@@ -88,9 +90,10 @@ The app connects to the SportStore backend API:
 
 - `http`: HTTP client for API calls
 - `provider`: State management
-- `shared_preferences`: Local storage for auth tokens
+- `shared_preferences`: Local storage for auth tokens and language preference
 - `cached_network_image`: Image caching
-- `intl`: Internationalization and formatting
+- `intl`: Internationalization and number/date formatting
+- `flutter_localizations`: Flutter's built-in localization support
 
 ## Admin Credentials (Dev Only)
 
@@ -102,3 +105,4 @@ The app connects to the SportStore backend API:
 - Change the API endpoint before deploying to production
 - Update app icons and splash screen for branding
 - Configure Firebase for push notifications (optional)
+- See [LOCALIZATION.md](LOCALIZATION.md) for multi-language documentation

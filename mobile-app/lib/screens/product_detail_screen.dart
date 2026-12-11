@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
@@ -50,29 +51,33 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   void _addToCart() {
     if (_product == null || _selectedVariant == null) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     Provider.of<CartProvider>(context, listen: false).addItem(
       _product!,
       _selectedVariant!,
     );
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Added to cart'),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(l10n.addedToCart),
+        duration: const Duration(seconds: 2),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Product Details'),
+        title: Text(l10n.productDetails),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _product == null
-              ? const Center(child: Text('Product not found'))
+              ? Center(child: Text(l10n.noProductsFound))
               : SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

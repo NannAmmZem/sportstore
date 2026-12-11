@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
+import 'language_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -41,9 +43,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    
     return Scaffold(
       appBar: AppBar(
-        title: const Text('SportStore'),
+        title: Text(l10n.appName),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
@@ -63,13 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(
+            DrawerHeader(
+              decoration: const BoxDecoration(
                 color: Colors.black,
               ),
               child: Text(
-                'SportStore',
-                style: TextStyle(
+                l10n.appName,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
@@ -78,12 +82,12 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.home),
-              title: const Text('Home'),
+              title: Text(l10n.home),
               onTap: () => Navigator.pop(context),
             ),
             ListTile(
               leading: const Icon(Icons.shopping_bag),
-              title: const Text('All Products'),
+              title: Text(l10n.products),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/products');
@@ -91,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.woman),
-              title: const Text('Women'),
+              title: Text(l10n.women),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/products',
@@ -100,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.man),
-              title: const Text('Men'),
+              title: Text(l10n.men),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/products',
@@ -109,7 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.child_care),
-              title: const Text('Kids'),
+              title: Text(l10n.kids),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/products',
@@ -118,8 +122,19 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             const Divider(),
             ListTile(
+              leading: const Icon(Icons.language),
+              title: Text(l10n.language),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LanguageScreen()),
+                );
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.login),
-              title: const Text('Login'),
+              title: Text(l10n.login),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.pushNamed(context, '/login');
@@ -165,20 +180,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.all(16.0),
+                    Padding(
+                      padding: const EdgeInsets.all(16.0),
                       child: Text(
-                        'Featured Products',
-                        style: TextStyle(
+                        l10n.featuredProducts,
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ),
                     _featuredProducts.isEmpty
-                        ? const Padding(
-                            padding: EdgeInsets.all(16.0),
-                            child: Text('No featured products available'),
+                        ? Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Text(l10n.noProductsFound),
                           )
                         : GridView.builder(
                             shrinkWrap: true,

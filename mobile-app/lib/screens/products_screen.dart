@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../services/api_service.dart';
 import '../models/product.dart';
 import '../widgets/product_card.dart';
@@ -41,16 +42,18 @@ class _ProductsScreenState extends State<ProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    
     return Scaffold(
       appBar: AppBar(
-        title: const Text('All Products'),
+        title: Text(l10n.products),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
               onRefresh: _loadProducts,
               child: _products.isEmpty
-                  ? const Center(child: Text('No products available'))
+                  ? Center(child: Text(l10n.noProductsFound))
                   : GridView.builder(
                       padding: const EdgeInsets.all(16),
                       gridDelegate:
