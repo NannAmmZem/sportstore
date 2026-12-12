@@ -37,11 +37,11 @@ public class PaywayEnvBinder {
         if (!isBlank(option)) {
             props.setPaymentOption(option);
         }
-        String shop = first(env, "VANNA_SHOP_URL");
+        String shop = first(env, "NANN_SHOP_URL");
         if (!isBlank(shop)) {
             props.setShopUrl(shop);
         }
-        String api = first(env, "VANNA_API_PUBLIC_URL");
+        String api = first(env, "NANN_API_PUBLIC_URL");
         if (!isBlank(api)) {
             props.setApiPublicUrl(api);
         }

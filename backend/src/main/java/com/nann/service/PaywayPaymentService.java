@@ -290,7 +290,7 @@ public class PaywayPaymentService {
     private static String[] splitName(String full) {
         String value = nz(full).trim();
         if (value.isEmpty()) {
-            return new String[]{"VANNA", "Customer"};
+            return new String[]{"NANN", "Customer"};
         }
         int space = value.indexOf(' ');
         if (space < 0) {
