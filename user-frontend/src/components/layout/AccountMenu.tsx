@@ -261,7 +261,7 @@ export function AccountMenu({ onOpen }: { onOpen?: () => void }) {
               </Field>
               <label className="acct-check">
                 <input type="checkbox" checked={mailList} onChange={(e) => setMailList(e.target.checked)} />
-                <span>Add me to the VANNA mailing list</span>
+                <span>Add me to the NANN mailing list</span>
               </label>
               <p className="acct-legal">
                 By continuing, I confirm that I have read and accept the{" "}

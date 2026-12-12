@@ -38,7 +38,7 @@ export function Reveal({
   );
 }
 
-const MARQUEE = "From the track to the street — VANNA sportswear";
+const MARQUEE = "From the track to the street — NANN sportswear";
 
 export function HomeMarquee() {
   const items = Array.from({ length: 10 }, (_, i) => i);

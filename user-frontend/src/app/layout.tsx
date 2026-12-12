@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s | VANNA",
+    template: "%s | NANN",
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  keywords: ["VANNA", "sportswear", "shoes", "clothing", "accessories", "Cambodia"],
+  keywords: ["NANN", "sportswear", "shoes", "clothing", "accessories", "Cambodia"],
   authors: [{ name: SITE_NAME }],
   openGraph: {
     type: "website",

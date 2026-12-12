@@ -50,9 +50,9 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex h-14 min-w-[5.5rem] flex-col items-center justify-center border border-white/70 px-2 text-[11px] font-extrabold leading-tight tracking-[0.12em]"
-              aria-label="VANNA app"
+              aria-label="NANN app"
             >
-              <span>VANNA</span>
+              <span>NANN</span>
               <span className="mt-0.5 tracking-[0.18em]">APP</span>
             </Link>
           </div>
@@ -105,7 +105,7 @@ export function Footer() {
           </button>
 
           <p className="text-right text-[10px] uppercase leading-4 tracking-wide text-neutral-400 md:justify-self-end">
-            © {new Date().getFullYear()} VANNA Cambodia, Inc.
+            © {new Date().getFullYear()} NANN Cambodia, Inc.
             <br />
             Imprint and legal data
           </p>

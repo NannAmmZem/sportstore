@@ -105,8 +105,8 @@ public class BakongPaymentService {
         payload.put("currency", currency);
         payload.put("amount", payAmount.doubleValue());
         payload.put("billNumber", billNumber);
-        payload.put("storeLabel", "VANNA");
-        payload.put("terminalLabel", "VANNAWeb");
+        payload.put("storeLabel", "NANN");
+        payload.put("terminalLabel", "NANNWeb");
         payload.put("expirationTimestamp", expiresAt.toEpochMilli());
 
         try {

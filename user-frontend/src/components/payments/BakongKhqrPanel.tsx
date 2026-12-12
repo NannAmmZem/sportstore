@@ -89,7 +89,7 @@ export function BakongKhqrPanel({
       <div className="flex items-start justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-extrabold uppercase">Bakong KHQR</h2>
-          <p className="mt-1 text-sm text-neutral-600">Scan with any Bakong bank app to pay VANNA.</p>
+          <p className="mt-1 text-sm text-neutral-600">Scan with any Bakong bank app to pay NANN.</p>
         </div>
         <button
           type="button"

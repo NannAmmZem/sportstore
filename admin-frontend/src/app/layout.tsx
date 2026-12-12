@@ -12,10 +12,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "VANNA Admin",
-    template: "%s | VANNA Admin",
+    default: "NANN Admin",
+    template: "%s | NANN Admin",
   },
-  description: "VANNA catalog and orders",
+  description: "NANN catalog and orders",
 };
 
 export const viewport: Viewport = {

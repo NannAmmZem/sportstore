@@ -118,7 +118,7 @@ export default async function HomePage() {
           loop
           playsInline
           preload="auto"
-          aria-label="VANNA campaign"
+          aria-label="NANN campaign"
         />
         <div className="home-hero-caption">
           <h1>
@@ -154,7 +154,7 @@ export default async function HomePage() {
       <HomeRail products={rail} />
 
       <section className="home-campaign">
-        <img src="/home/campaign-soccer.jpg" alt="VANNA Unscripted Pack soccer cleats" />
+        <img src="/home/campaign-soccer.jpg" alt="NANN Unscripted Pack soccer cleats" />
         <div className="home-campaign-copy">
           <Reveal>
             <h2>

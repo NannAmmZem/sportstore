@@ -111,7 +111,7 @@ export function AccountCards() {
               </span>
               <input className="ad-input" placeholder="MM/YY" value={expiry} onChange={(e) => setExpiry(e.target.value)} required />
             </label>
-            <p className="ad-sub">Only the last four digits are stored on this device. Card numbers are not sent to VANNA.</p>
+            <p className="ad-sub">Only the last four digits are stored on this device. Card numbers are not sent to NANN.</p>
             <button type="submit" className="ad-save">
               Save card
             </button>

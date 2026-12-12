@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const title = displayProductName(product.name);
     const description =
       product.description?.trim() ||
-      `Shop ${title} — VANNA sportswear. Clothing, shoes, and accessories.`;
+      `Shop ${title} — NANN sportswear. Clothing, shoes, and accessories.`;
     const images = product.imageUrl
       ? [{ url: product.imageUrl, alt: title }]
       : undefined;
@@ -57,15 +57,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description,
       openGraph: {
         type: "website",
-        siteName: "VANNA",
-        title: `${title} | VANNA`,
+        siteName: "NANN",
+        title: `${title} | NANN`,
         description,
         url: `/products/${product.slug}`,
         images,
       },
       twitter: {
         card: "summary_large_image",
-        title: `${title} | VANNA`,
+        title: `${title} | NANN`,
         description,
         images: product.imageUrl ? [product.imageUrl] : undefined,
       },

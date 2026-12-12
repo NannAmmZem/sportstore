@@ -81,7 +81,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
         <>
           <p>
             {product.description ||
-              "This lifestyle piece is built for everyday wear — a clean VANNA silhouette with a graphic edge."}
+              "This lifestyle piece is built for everyday wear — a clean NANN silhouette with a graphic edge."}
           </p>
           <ul>
             <li>Style: {styleNo}</li>
@@ -117,7 +117,7 @@ export function ProductBuyBox({ product }: { product: Product }) {
       title: "Details",
       body: (
         <ul>
-          <li>Designed for: Lifestyle by VANNA</li>
+          <li>Designed for: Lifestyle by NANN</li>
           <li>Fit: Relaxed</li>
           <li>Length: Regular</li>
           <li>Gender: {product.gender === "UNISEX" ? "Unisex" : product.gender}</li>

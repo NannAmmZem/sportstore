@@ -55,7 +55,7 @@ export function plpMetaFromQuery(query: PlpQuery): PlpMeta {
   }
 
   const subject = crumb.replace(/^Shop All\s+/i, "").toLowerCase();
-  const seo = `Discover the complete range of ${subject} clothing, shoes, and accessories at VANNA. Whether you're looking for activewear that supports your workouts or casual pieces for everyday comfort, our collection combines style and functionality. From iconic sneakers to trendy apparel and accessories, VANNA offers versatile options that cater to your lifestyle. Embrace your individuality with our innovative designs and quality materials. Explore VANNA's comprehensive collection and find everything you need to express yourself confidently.`;
+  const seo = `Discover the complete range of ${subject} clothing, shoes, and accessories at NANN. Whether you're looking for activewear that supports your workouts or casual pieces for everyday comfort, our collection combines style and functionality. From iconic sneakers to trendy apparel and accessories, NANN offers versatile options that cater to your lifestyle. Embrace your individuality with our innovative designs and quality materials. Explore NANN's comprehensive collection and find everything you need to express yourself confidently.`;
 
   return { ...query, title: heading, crumb, seo };
 }

@@ -202,7 +202,7 @@ export function AdminShell({ children, hasSession = false }: { children: ReactNo
     <div className="va-app">
       <header className="va-top">
         <Link href={isLogin ? "/login" : "/"} className="va-logo">
-          VANNA
+          NANN
         </Link>
         {!isLogin && token ? (
           <div className="va-top-tools">

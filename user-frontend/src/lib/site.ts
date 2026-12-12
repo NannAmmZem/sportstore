@@ -1,12 +1,12 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://vanna-cambodia.vercel.app";
 
-export const SITE_NAME = "VANNA";
+export const SITE_NAME = "NANN";
 
-export const SITE_TITLE = "VANNA.com | Clothing, Shoes, Accessories | VANNA KH";
+export const SITE_TITLE = "NANN.com | Clothing, Shoes, Accessories | NANN KH";
 
 export const SITE_DESCRIPTION =
-  "From the track to the street. Shop the latest VANNA sportswear: shoes, clothing, and accessories.";
+  "From the track to the street. Shop the latest NANN sportswear: shoes, clothing, and accessories.";
 
 export const SHARE_IMAGE = {
   url: `${SITE_URL}/og.png`,

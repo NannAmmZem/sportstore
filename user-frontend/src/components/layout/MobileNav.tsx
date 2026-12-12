@@ -62,8 +62,8 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
         <button type="button" className="mn-x" aria-label="Close menu" onClick={onClose}>
           <CloseIcon />
         </button>
-        <Link href="/" className="mn-brand" aria-label="VANNA home" onClick={onClose}>
-          VANNA
+        <Link href="/" className="mn-brand" aria-label="NANN home" onClick={onClose}>
+          NANN
         </Link>
       </div>
 

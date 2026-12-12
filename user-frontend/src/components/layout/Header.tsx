@@ -52,9 +52,8 @@ function MegaMenu({ item }: { item: NavItem }) {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className={`block text-[14px] leading-6 hover:underline ${
-                      link.accent ? "font-bold text-[#e10600]" : link.bold ? "font-bold text-black" : "font-normal text-neutral-800"
-                    }`}
+                    className={`block text-[14px] leading-6 hover:underline ${link.accent ? "font-bold text-[#e10600]" : link.bold ? "font-bold text-black" : "font-normal text-neutral-800"
+                      }`}
                   >
                     {link.label}
                   </Link>
@@ -99,49 +98,47 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50" onMouseLeave={() => setActive(null)}>
       <div className="relative flex h-14 items-center bg-[#191919] px-1 text-white lg:h-20 lg:px-5">
-          <button
-            type="button"
-            aria-label="Open menu"
-            className="relative z-10 p-2 lg:hidden"
-            onClick={() => setMobileOpen(true)}
-          >
-            <span className="mb-1 block h-0.5 w-5 bg-white" />
-            <span className="mb-1 block h-0.5 w-5 bg-white" />
-            <span className="block h-0.5 w-5 bg-white" />
-          </button>
+        <button
+          type="button"
+          aria-label="Open menu"
+          className="relative z-10 p-2 lg:hidden"
+          onClick={() => setMobileOpen(true)}
+        >
+          <span className="mb-1 block h-0.5 w-5 bg-white" />
+          <span className="mb-1 block h-0.5 w-5 bg-white" />
+          <span className="block h-0.5 w-5 bg-white" />
+        </button>
 
-          <Link
-            href="/"
-            className="absolute left-1/2 z-0 -translate-x-1/2 text-[18px] font-extrabold uppercase tracking-[0.18em] text-white lg:static lg:left-auto lg:mr-6 lg:translate-x-0 lg:text-[26px] lg:tracking-[0.14em]"
-            aria-label="VANNA home"
-          >
-            VANNA
-          </Link>
+        <Link
+          href="/"
+          className="absolute left-1/2 z-0 -translate-x-1/2 text-[18px] font-extrabold uppercase tracking-[0.18em] text-white lg:static lg:left-auto lg:mr-6 lg:translate-x-0 lg:text-[26px] lg:tracking-[0.14em]"
+          aria-label="NANN home"
+        >
+          NANN
+        </Link>
 
-          <nav className="hidden h-20 items-stretch lg:flex">
-            {NAV.map((item) => {
-              const isOn = active === item.label;
-              const isSale = item.label === "Sale";
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onMouseEnter={() => setActive(item.label)}
-                  className={`relative flex items-center px-2.5 text-[13px] font-bold uppercase tracking-[0.08em] ${
-                    isOn ? "text-white" : "text-white/90 hover:text-white"
+        <nav className="hidden h-20 items-stretch lg:flex">
+          {NAV.map((item) => {
+            const isOn = active === item.label;
+            const isSale = item.label === "Sale";
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onMouseEnter={() => setActive(item.label)}
+                className={`relative flex items-center px-2.5 text-[13px] font-bold uppercase tracking-[0.08em] ${isOn ? "text-white" : "text-white/90 hover:text-white"
                   }`}
-                >
-                  {item.label}
-                  {isSale ? <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-[#e10600]" /> : null}
-                  <span
-                    className={`absolute bottom-4 left-2.5 right-2.5 h-[2px] bg-white transition ${
-                      isOn ? "opacity-100" : "opacity-0"
+              >
+                {item.label}
+                {isSale ? <span className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-[#e10600]" /> : null}
+                <span
+                  className={`absolute bottom-4 left-2.5 right-2.5 h-[2px] bg-white transition ${isOn ? "opacity-100" : "opacity-0"
                     }`}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
+                />
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="relative z-10 ml-auto flex items-center gap-0.5 text-white">
           <button
