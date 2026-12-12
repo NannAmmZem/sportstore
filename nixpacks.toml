@@ -1,0 +1,8 @@
+[phases.setup]
+nixPkgs = ['...']
+
+[phases.build]
+cmds = ['cd backend && docker build -t app .']
+
+[start]
+cmd = 'docker run -p 8080:8080 app'
